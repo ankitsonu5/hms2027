@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LabApiService } from '../../core/services/lab-api.service';
 import { FLAG_LABEL, ResultFlag, evaluateFormula, flagValue, roundTo } from './lab-range';
+import { IconComponent } from '../../shared/components/icon.component';
 
 interface WsParam {
   parameterId: string | null;
@@ -60,7 +61,7 @@ interface Row {
 @Component({
   selector: 'hms-lab-result-entry',
   standalone: true,
-  imports: [FormsModule, DatePipe],
+  imports: [IconComponent, FormsModule, DatePipe],
   templateUrl: './lab-result-entry.page.html',
   styleUrl: './lab-result-entry.page.scss',
 })

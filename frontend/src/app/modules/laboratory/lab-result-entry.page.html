@@ -1,12 +1,12 @@
 <div class="re-page">
   <div class="re-top">
-    <button type="button" class="back" (click)="back()">← Lab orders</button>
+    <button type="button" class="back" (click)="back()"><hms-icon name="arrow-left" /> Lab orders</button>
     <h1>Result entry</h1>
     @if (order(); as o) {
       <span class="status s-{{ o.status }}">{{ statusLabel(o.status) }}</span>
       @if (o.approvedAt) {
         <span class="approved"
-          >✓ Approved by {{ o.approvedByName }} · {{ o.approvedAt | date: 'dd MMM, h:mm a' }}</span
+          ><hms-icon name="check" /> Approved by {{ o.approvedByName }} · {{ o.approvedAt | date: 'dd MMM, h:mm a' }}</span
         >
       }
     }
@@ -190,7 +190,7 @@
                     @if (flagOf(p) && flagOf(p) !== 'NORMAL') {
                       <span class="flag {{ flagClass(p) }}">{{ flagLabel[flagOf(p)] }}</span>
                     } @else if (flagOf(p) === 'NORMAL') {
-                      <span class="ok-dot" title="Normal">✓</span>
+                      <span class="ok-dot" title="Normal"><hms-icon name="check" /></span>
                     }
                   </td>
                   <td class="c-unit">{{ p.unit }}</td>

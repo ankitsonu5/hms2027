@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DepartmentApiService, Department } from '../../core/services/department-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'app-department-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   template: `
     <div class="dept-page">
       <!-- Breadcrumb & Top Bar -->
@@ -31,7 +32,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
       <!-- Toast Feedback Message -->
       @if (feedback()) {
         <div class="feedback-toast">
-          ✓ {{ feedback() }}
+          <hms-icon name="check" /> {{ feedback() }}
         </div>
       }
 
@@ -115,7 +116,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
             (ngModelChange)="searchTerm.set($event)"
           />
           @if (searchTerm()) {
-            <button class="clear-btn" (click)="searchTerm.set('')">✕</button>
+            <button class="clear-btn" (click)="searchTerm.set('')"><hms-icon name="x" /></button>
           }
         </div>
 
@@ -156,7 +157,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
             </p>
           </div>
           <button class="btn btn-secondary btn-sm" (click)="loadDepartments()" [disabled]="loading()">
-            ↻ Refresh DB
+            <hms-icon name="refresh" /> Refresh DB
           </button>
         </div>
 
@@ -230,13 +231,13 @@ import { DepartmentApiService, Department } from '../../core/services/department
                     <td style="text-align: right;">
                       <div class="action-buttons">
                         <button class="action-btn" (click)="viewDetails(dept)" title="View Details">
-                          👁️
+                          <hms-icon name="eye" />
                         </button>
                         <button class="action-btn" (click)="openEditModal(dept)" title="Edit Department">
-                          ✏️
+                          <hms-icon name="pencil" />
                         </button>
                         <button class="action-btn action-btn--danger" (click)="deleteDepartment(dept)" title="Delete Department from DB">
-                          🗑️
+                          <hms-icon name="trash" />
                         </button>
                       </div>
                     </td>
@@ -271,7 +272,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
                 <h3 class="modal-title">{{ isEdit() ? 'Edit Department' : 'Create New Department' }}</h3>
                 <p class="modal-subtitle">Save directly to PostgreSQL hms_db database</p>
               </div>
-              <button class="modal-close-btn" (click)="closeModal()">✕</button>
+              <button class="modal-close-btn" (click)="closeModal()"><hms-icon name="x" /></button>
             </div>
 
             <form [formGroup]="deptForm" (ngSubmit)="saveDepartment()">
@@ -447,7 +448,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
                   </span>
                 </div>
               </div>
-              <button class="modal-close-btn" (click)="viewingDept.set(null)">✕</button>
+              <button class="modal-close-btn" (click)="viewingDept.set(null)"><hms-icon name="x" /></button>
             </div>
 
             <div class="modal-body">
@@ -466,7 +467,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
                 </div>
                 <div class="view-item">
                   <span class="view-label">Direct Contacts</span>
-                  <span class="view-value">Ext: {{ d.extension || '—' }} • 📞 {{ d.phone || '—' }}</span>
+                  <span class="view-value">Ext: {{ d.extension || '—' }} • <hms-icon name="phone" /> {{ d.phone || '—' }}</span>
                 </div>
                 <div class="view-item">
                   <span class="view-label">Department Email</span>
@@ -491,16 +492,16 @@ import { DepartmentApiService, Department } from '../../core/services/department
                 <h4 class="view-sec-title">Quick Department Routing</h4>
                 <div class="quick-links">
                   <a routerLink="/opd" class="quick-link-btn">
-                    <span>🩺 OPD Consultation</span>
-                    <span>View Queue →</span>
+                    <span><hms-icon name="stethoscope" /> OPD Consultation</span>
+                    <span>View Queue <hms-icon name="arrow-right" /></span>
                   </a>
                   <a routerLink="/ipd" class="quick-link-btn">
-                    <span>🏥 Inpatient Wards</span>
-                    <span>Live Bed Map →</span>
+                    <span><hms-icon name="hospital" /> Inpatient Wards</span>
+                    <span>Live Bed Map <hms-icon name="arrow-right" /></span>
                   </a>
                   <a routerLink="/billing" class="quick-link-btn">
-                    <span>💳 Billing</span>
-                    <span>History →</span>
+                    <span><hms-icon name="card" /> Billing</span>
+                    <span>History <hms-icon name="arrow-right" /></span>
                   </a>
                 </div>
               </div>
@@ -509,7 +510,7 @@ import { DepartmentApiService, Department } from '../../core/services/department
             <div class="modal-foot">
               <button class="btn btn-secondary" (click)="viewingDept.set(null)">Close</button>
               <button class="btn btn-primary" (click)="openEditModal(d); viewingDept.set(null)">
-                ✏️ Edit This Department
+                <hms-icon name="pencil" /> Edit This Department
               </button>
             </div>
           </div>

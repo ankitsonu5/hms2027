@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } fr
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { PharmacyApiService } from '../../core/services/pharmacy-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 interface DrugResult {
   id: string | number;
@@ -16,7 +17,7 @@ interface DrugResult {
 @Component({
   selector: 'hms-pharmacy-sale-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   styles: [
     `
       .page-wrap {
@@ -391,7 +392,7 @@ interface DrugResult {
 
           @if (selectedPatient()?.category && selectedPatient()?.category !== 'DIRECT') {
             <div class="credit-banner">
-              <div class="credit-banner__badge">💳 CREDIT PATIENT</div>
+              <div class="credit-banner__badge"><hms-icon name="card" /> CREDIT PATIENT</div>
               <div class="credit-banner__info">
                 <div><b>Category:</b> {{ selectedPatient()?.category }} · <b>Sponsor:</b> {{ selectedPatient()?.sponsorName || selectedPatient()?.organization || 'Corporate / Scheme Sponsor' }}</div>
                 <div class="credit-banner__meta">
@@ -491,7 +492,7 @@ interface DrugResult {
                 <option value="CASH">Cash</option>
                 <option value="CARD">Card</option>
                 <option value="UPI">UPI</option>
-                <option value="CREDIT">💳 CREDIT (Billed to Sponsor)</option>
+                <option value="CREDIT">CREDIT (Billed to Sponsor)</option>
               </select>
             </div>
             <div class="checkbox-field">

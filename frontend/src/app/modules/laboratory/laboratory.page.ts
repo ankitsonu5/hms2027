@@ -6,11 +6,12 @@ import { LabApiService } from '../../core/services/lab-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-laboratory',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule],
+  imports: [IconComponent, CommonModule, RouterModule, ReactiveFormsModule],
   styles: [
     `
       .page-wrap {
@@ -318,11 +319,11 @@ import { catchError } from 'rxjs/operators';
           <span class="filter-label" style="margin-left:var(--sp-3)">Category:</span>
           <select class="select-input" (change)="onCategoryFilter($event)">
             <option value="">All Categories</option>
-            <option value="DIRECT">🟢 Direct / Cash</option>
-            <option value="CORPORATE">🏢 Corporate</option>
-            <option value="INSURANCE">🛡️ Insurance / TPA</option>
-            <option value="GOVERNMENT_SCHEME">🏛️ Govt Scheme</option>
-            <option value="B2B_REFERRAL">🤝 B2B Referral</option>
+            <option value="DIRECT">Direct / Cash</option>
+            <option value="CORPORATE">Corporate</option>
+            <option value="INSURANCE">Insurance / TPA</option>
+            <option value="GOVERNMENT_SCHEME">Govt Scheme</option>
+            <option value="B2B_REFERRAL">B2B Referral</option>
           </select>
         </div>
 
@@ -360,13 +361,13 @@ import { catchError } from 'rxjs/operators';
                       </td>
                       <td>
                         @if (order.patientCategory === 'CORPORATE') {
-                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600">🏢 Corporate</span>
+                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600"><hms-icon name="building" /> Corporate</span>
                         } @else if (order.patientCategory === 'INSURANCE') {
-                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600">🛡️ Insurance</span>
+                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600"><hms-icon name="shield" /> Insurance</span>
                         } @else if (order.patientCategory === 'GOVERNMENT_SCHEME') {
-                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600">🏛️ Scheme</span>
+                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600"><hms-icon name="landmark" /> Scheme</span>
                         } @else if (order.patientCategory === 'B2B_REFERRAL') {
-                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600">🤝 B2B</span>
+                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600"><hms-icon name="handshake" /> B2B</span>
                         } @else {
                           <span class="badge badge-neutral">Direct</span>
                         }
@@ -384,7 +385,7 @@ import { catchError } from 'rxjs/operators';
                       <td>₹{{ order.totalAmount ?? 0 }}</td>
                       <td>
                         @if (order.paymentMethod === 'CREDIT' || (order.patientCategory && order.patientCategory !== 'DIRECT')) {
-                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600">💳 CREDIT</span>
+                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600"><hms-icon name="card" /> CREDIT</span>
                         } @else if (order.paid) {
                           <span class="badge badge-success">Paid</span>
                         } @else {

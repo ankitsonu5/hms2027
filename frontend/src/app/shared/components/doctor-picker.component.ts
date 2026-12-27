@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ClinicianService } from '../../core/services/clinician.service';
+import { IconComponent } from './icon.component';
 
 export interface PickedDoctor {
   id: string;
@@ -35,6 +36,7 @@ export function doctorDisplayName(name: string): string {
 @Component({
   selector: 'hms-doctor-picker',
   standalone: true,
+  imports: [IconComponent],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -57,7 +59,7 @@ export function doctorDisplayName(name: string): string {
         (keydown)="onKey($event)"
       />
       @if (linked()) {
-        <span class="dp__tag" title="Selected from doctor list">✓</span>
+        <span class="dp__tag" title="Selected from doctor list"><hms-icon name="check" /></span>
       }
       @if (open() && (matches().length || text().trim())) {
         <ul

@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LabApiService, LabMaster } from '../../../core/services/lab-api.service';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 const KINDS: { kind: LabMaster['kind']; label: string; hint: string }[] = [
   {
@@ -27,12 +28,12 @@ const KINDS: { kind: LabMaster['kind']; label: string; hint: string }[] = [
 @Component({
   selector: 'hms-lab-masters',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [IconComponent, FormsModule, RouterLink],
   template: `
     <div class="lm-page">
       <div class="lm-head">
         <div>
-          <a routerLink="/test-profile-management/test-list" class="back">← Test list</a>
+          <a routerLink="/test-profile-management/test-list" class="back"><hms-icon name="arrow-left" /> Test list</a>
           <h1>Units &amp; masters</h1>
         </div>
       </div>

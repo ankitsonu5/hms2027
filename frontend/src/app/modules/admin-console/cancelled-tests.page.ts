@@ -1,11 +1,12 @@
 import { Component, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LabApiService } from '../../core/services/lab-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'app-cancelled-tests',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   styles: [
     `
       .page-container {
@@ -108,16 +109,16 @@ import { LabApiService } from '../../core/services/lab-api.service';
         <table>
           <thead>
             <tr>
-              <th>Test Name <span class="filter-icon">▼</span></th>
-              <th>Price (₹) <span class="filter-icon">▼</span></th>
-              <th>Action <span class="filter-icon">▼</span></th>
+              <th>Test Name <span class="filter-icon"><hms-icon name="chevron-down" /></span></th>
+              <th>Price (₹) <span class="filter-icon"><hms-icon name="chevron-down" /></span></th>
+              <th>Action <span class="filter-icon"><hms-icon name="chevron-down" /></span></th>
             </tr>
           </thead>
           <tbody>
             @for (group of groupedData(); track group.category) {
               <tr class="group-row" [class.open]="group.expanded" (click)="group.expanded = !group.expanded">
                 <td colspan="3">
-                  <span class="accordion-icon">▶</span>
+                  <span class="accordion-icon"><hms-icon name="chevron-right" /></span>
                   {{ group.category || 'UNCATEGORIZED' }} ({{ group.tests.length }})
                 </td>
               </tr>

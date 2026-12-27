@@ -7,13 +7,14 @@ import { LabApiService } from '../../core/services/lab-api.service';
 import { OrganizationApiService } from '../../core/services/organization-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { PatientPickerComponent } from '../../shared/components/patient-picker.component';
+import { IconComponent } from '../../shared/components/icon.component';
 
 type ItemCategory = 'CONSULTATION' | 'LAB' | 'PHARMACY' | 'PROCEDURE' | 'BED' | 'OTHER';
 
 @Component({
   selector: 'hms-billing-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule, PatientPickerComponent],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, FormsModule, RouterModule, PatientPickerComponent],
   styles: [
     `
       @media screen {
@@ -595,11 +596,11 @@ type ItemCategory = 'CONSULTATION' | 'LAB' | 'PHARMACY' | 'PROCEDURE' | 'BED' | 
                   <div class="form-field">
                     <label class="form-label">Billing Category</label>
                     <select class="form-control" formControlName="patientCategory" (change)="onCategoryChange()">
-                      <option value="DIRECT">🟢 Direct / Cash</option>
-                      <option value="CORPORATE">🏢 Corporate</option>
-                      <option value="INSURANCE">🛡️ Insurance / TPA</option>
-                      <option value="GOVERNMENT_SCHEME">🏛️ Govt Scheme</option>
-                      <option value="B2B_REFERRAL">🤝 B2B Referral</option>
+                      <option value="DIRECT">Direct / Cash</option>
+                      <option value="CORPORATE">Corporate</option>
+                      <option value="INSURANCE">Insurance / TPA</option>
+                      <option value="GOVERNMENT_SCHEME">Govt Scheme</option>
+                      <option value="B2B_REFERRAL">B2B Referral</option>
                     </select>
                   </div>
 
@@ -609,7 +610,7 @@ type ItemCategory = 'CONSULTATION' | 'LAB' | 'PHARMACY' | 'PROCEDURE' | 'BED' | 
                       <option value="CASH">Cash</option>
                       <option value="UPI">UPI / QR Code</option>
                       <option value="CARD">Credit / Debit Card</option>
-                      <option value="CREDIT">💳 CREDIT (Billed to Sponsor)</option>
+                      <option value="CREDIT">CREDIT (Billed to Sponsor)</option>
                     </select>
                   </div>
 
@@ -648,7 +649,7 @@ type ItemCategory = 'CONSULTATION' | 'LAB' | 'PHARMACY' | 'PROCEDURE' | 'BED' | 
 
                 @if (form.value.patientCategory && form.value.patientCategory !== 'DIRECT') {
                   <div class="credit-banner">
-                    <div class="credit-banner__badge">💳 CREDIT PATIENT</div>
+                    <div class="credit-banner__badge"><hms-icon name="card" /> CREDIT PATIENT</div>
                     <div class="credit-banner__info">
                       <div><b>Category:</b> {{ form.value.patientCategory }} · <b>Sponsor:</b> {{ form.value.sponsorName || 'Corporate / Scheme Sponsor' }}</div>
                       <div class="credit-banner__meta">

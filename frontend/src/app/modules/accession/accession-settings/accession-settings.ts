@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 @Component({
   selector: 'app-accession-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   template: `
     <div class="page-wrap">
       
@@ -39,8 +40,8 @@ import { FormsModule } from '@angular/forms';
                 <span>{{ selectedContainer()?.name }}</span>
                 
                 <div class="dropdown-actions">
-                  <span class="clear-btn" (click)="$event.stopPropagation(); selectedContainer.set(null)">✕</span>
-                  <span class="arrow-btn">▾</span>
+                  <span class="clear-btn" (click)="$event.stopPropagation(); selectedContainer.set(null)"><hms-icon name="x" /></span>
+                  <span class="arrow-btn"><hms-icon name="chevron-down" /></span>
                 </div>
               </div>
 
@@ -82,7 +83,7 @@ import { FormsModule } from '@angular/forms';
           </div>
 
           <div class="form-group">
-            <label>Prompt Instruction ℹ️</label>
+            <label>Prompt Instruction <hms-icon name="info" /></label>
             <textarea class="form-control" rows="3" placeholder="Prompt Instruction"></textarea>
           </div>
 

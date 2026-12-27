@@ -1,6 +1,6 @@
 <div class="te-page">
   <div class="te-top">
-    <a [routerLink]="listUrl" class="back">← Test list</a>
+    <a [routerLink]="listUrl" class="back"><hms-icon name="arrow-left" /> Test list</a>
     <h1>{{ isNew() ? 'Add test' : form().name || 'Edit test' }}</h1>
     @if (type()) {
       <span class="type-pill">{{ type() }}</span>
@@ -349,7 +349,7 @@
                   (drop)="onDrop(p)"
                 >
                   <td class="order">
-                    <span class="grip" title="Drag to reorder">⋮⋮</span>{{ i + 1 }}
+                    <span class="grip" title="Drag to reorder"><hms-icon name="grip" /></span>{{ i + 1 }}
                     <span class="arrows">
                       <button
                         type="button"
@@ -357,7 +357,7 @@
                         (click)="move(p, -1)"
                         title="Move up"
                       >
-                        ▲
+                        <hms-icon name="chevron-up" />
                       </button>
                       <button
                         type="button"
@@ -365,7 +365,7 @@
                         (click)="move(p, 1)"
                         title="Move down"
                       >
-                        ▼
+                        <hms-icon name="chevron-down" />
                       </button>
                     </span>
                   </td>
@@ -482,7 +482,7 @@
                       (click)="removeParam(p)"
                       title="Remove parameter"
                     >
-                      ✕
+                      <hms-icon name="x" />
                     </button>
                   </td>
                 </tr>
@@ -547,10 +547,10 @@
                   {{ i + 1 }}
                   <span class="arrows">
                     <button type="button" [disabled]="first" (click)="movePanelTest(t.id, -1)">
-                      ▲
+                      <hms-icon name="chevron-up" />
                     </button>
                     <button type="button" [disabled]="last" (click)="movePanelTest(t.id, 1)">
-                      ▼
+                      <hms-icon name="chevron-down" />
                     </button>
                   </span>
                 </td>
@@ -558,7 +558,7 @@
                 <td>{{ t.category }}</td>
                 <td class="num">₹{{ t.price }}</td>
                 <td>
-                  <button type="button" class="icon-del" (click)="removePanelTest(t.id)">✕</button>
+                  <button type="button" class="icon-del" (click)="removePanelTest(t.id)"><hms-icon name="x" /></button>
                 </td>
               </tr>
             } @empty {
@@ -654,7 +654,7 @@
         <div class="opt-row">
           <input class="form-control" [(ngModel)]="o.value" placeholder="Option {{ i + 1 }}" />
           <label class="chk"><input type="checkbox" [(ngModel)]="o.normal" /> Normal</label>
-          <button type="button" class="icon-del" (click)="removeOption(i)">✕</button>
+          <button type="button" class="icon-del" (click)="removeOption(i)"><hms-icon name="x" /></button>
         </div>
       }
       <button type="button" class="btn btn-secondary btn-sm" (click)="addOption()">

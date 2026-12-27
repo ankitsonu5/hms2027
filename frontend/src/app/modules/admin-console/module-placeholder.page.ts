@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
+import { IconComponent } from '../../shared/components/icon.component';
 
 /**
  * Shared page for administration modules that are on the roadmap but not built.
@@ -11,7 +12,7 @@ import { map } from 'rxjs/operators';
 @Component({
   selector: 'hms-module-placeholder',
   standalone: true,
-  imports: [RouterLink],
+  imports: [IconComponent, RouterLink],
   styles: [
     `
       :host {
@@ -100,7 +101,7 @@ import { map } from 'rxjs/operators';
         This screen is wired up and routed, but the module behind it hasn't been
         implemented. It's a placeholder so the navigation is complete and clickable.
       </p>
-      <a class="back" routerLink="/dashboard">← Back to Account Overview</a>
+      <a class="back" routerLink="/dashboard"><hms-icon name="arrow-left" /> Back to Account Overview</a>
     </div>
   `,
 })

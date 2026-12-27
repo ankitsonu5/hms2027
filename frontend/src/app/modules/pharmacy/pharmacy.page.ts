@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { PharmacyApiService } from '../../core/services/pharmacy-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 type TabId = 'sales' | 'drugs' | 'batches';
 
@@ -11,7 +12,7 @@ type Schedule = 'GENERAL' | 'SCHEDULE_H' | 'SCHEDULE_H1' | 'SCHEDULE_X' | 'NARCO
 @Component({
   selector: 'hms-pharmacy',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   styles: [
     `
       .page-wrap {
@@ -426,11 +427,11 @@ type Schedule = 'GENERAL' | 'SCHEDULE_H' | 'SCHEDULE_H1' | 'SCHEDULE_X' | 'NARCO
               <span style="font-size:var(--text-sm); font-weight:600; color:var(--clr-neutral-600)">Category:</span>
               <select class="form-control" style="width:180px; padding:var(--sp-1) var(--sp-2); border-radius:var(--radius-md);" (change)="onSaleCategoryFilter($event)">
                 <option value="">All Categories</option>
-                <option value="DIRECT">🟢 Direct / Cash</option>
-                <option value="CORPORATE">🏢 Corporate</option>
-                <option value="INSURANCE">🛡️ Insurance / TPA</option>
-                <option value="GOVERNMENT_SCHEME">🏛️ Govt Scheme</option>
-                <option value="B2B_REFERRAL">🤝 B2B Referral</option>
+                <option value="DIRECT">Direct / Cash</option>
+                <option value="CORPORATE">Corporate</option>
+                <option value="INSURANCE">Insurance / TPA</option>
+                <option value="GOVERNMENT_SCHEME">Govt Scheme</option>
+                <option value="B2B_REFERRAL">B2B Referral</option>
               </select>
             </div>
             <button class="btn btn-primary" (click)="goNewSale()">+ New Sale</button>
@@ -473,13 +474,13 @@ type Schedule = 'GENERAL' | 'SCHEDULE_H' | 'SCHEDULE_H1' | 'SCHEDULE_X' | 'NARCO
                       </td>
                       <td>
                         @if (sale.patientCategory === 'CORPORATE') {
-                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600">🏢 Corporate</span>
+                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600"><hms-icon name="building" /> Corporate</span>
                         } @else if (sale.patientCategory === 'INSURANCE') {
-                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600">🛡️ Insurance</span>
+                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600"><hms-icon name="shield" /> Insurance</span>
                         } @else if (sale.patientCategory === 'GOVERNMENT_SCHEME') {
-                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600">🏛️ Scheme</span>
+                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600"><hms-icon name="landmark" /> Scheme</span>
                         } @else if (sale.patientCategory === 'B2B_REFERRAL') {
-                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600">🤝 B2B</span>
+                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600"><hms-icon name="handshake" /> B2B</span>
                         } @else {
                           <span class="badge badge-neutral">Direct</span>
                         }
@@ -508,7 +509,7 @@ type Schedule = 'GENERAL' | 'SCHEDULE_H' | 'SCHEDULE_H1' | 'SCHEDULE_X' | 'NARCO
                       <td>₹{{ sale.totalAmount | number: '1.2-2' }}</td>
                       <td>
                         @if (sale.paymentMode === 'CREDIT' || (sale.patientCategory && sale.patientCategory !== 'DIRECT')) {
-                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600">💳 CREDIT</span>
+                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600"><hms-icon name="card" /> CREDIT</span>
                         } @else {
                           <span class="badge badge-success">{{ sale.paymentMode }}</span>
                         }

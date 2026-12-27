@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { BillingApiService } from '../../core/services/billing-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 type BillStatus = 'DRAFT' | 'PENDING' | 'PAID' | 'PARTIAL' | 'CANCELLED';
 type PaymentMode = 'CASH' | 'CARD' | 'UPI' | 'INSURANCE' | 'CGHS';
@@ -33,7 +34,7 @@ interface Bill {
 @Component({
   selector: 'hms-billing-list',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   styles: [
     `
       @media screen {
@@ -427,11 +428,11 @@ interface Bill {
             style="appearance: none; padding-right: 24px; background: #f8f9fa url('data:image/svg+xml;utf8,<svg fill=%22black%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>') no-repeat right 4px center;"
           >
             <option value="">All Categories</option>
-            <option value="DIRECT">🟢 Direct / Cash</option>
-            <option value="CORPORATE">🏢 Corporate</option>
-            <option value="INSURANCE">🛡️ Insurance / TPA</option>
-            <option value="GOVERNMENT_SCHEME">🏛️ Govt Scheme</option>
-            <option value="B2B_REFERRAL">🤝 B2B Referral</option>
+            <option value="DIRECT">Direct / Cash</option>
+            <option value="CORPORATE">Corporate</option>
+            <option value="INSURANCE">Insurance / TPA</option>
+            <option value="GOVERNMENT_SCHEME">Govt Scheme</option>
+            <option value="B2B_REFERRAL">B2B Referral</option>
           </select>
           <select
             class="filter-btn"
@@ -496,7 +497,7 @@ interface Bill {
                         <div class="patient-name">{{ bill.patientName }}</div>
                         @if (bill.patientCategory && bill.patientCategory !== 'DIRECT') {
                           <span class="badge-cat-pill" [ngClass]="getCategoryBadgeClass(bill.patientCategory)">
-                            {{ getCategoryBadgeLabel(bill) }}
+                            <hms-icon [name]="getCategoryIcon(bill.patientCategory)" /> {{ getCategoryBadgeLabel(bill) }}
                           </span>
                         }
                       </td>
@@ -629,13 +630,13 @@ interface Bill {
                       <td><strong>{{ report.sponsorName || 'Unknown Sponsor' }}</strong></td>
                       <td>
                         @if (report.patientCategory === 'CORPORATE') {
-                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600">🏢 Corporate</span>
+                          <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:600"><hms-icon name="building" /> Corporate</span>
                         } @else if (report.patientCategory === 'INSURANCE') {
-                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600">🛡️ Insurance</span>
+                          <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:600"><hms-icon name="shield" /> Insurance</span>
                         } @else if (report.patientCategory === 'GOVERNMENT_SCHEME') {
-                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600">🏛️ Scheme</span>
+                          <span class="badge" style="background:#f3e8ff;color:#7e22ce;font-weight:600"><hms-icon name="landmark" /> Scheme</span>
                         } @else if (report.patientCategory === 'B2B_REFERRAL') {
-                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600">🤝 B2B</span>
+                          <span class="badge" style="background:#ffedd5;color:#c2410c;font-weight:600"><hms-icon name="handshake" /> B2B</span>
                         } @else {
                           <span class="badge badge-neutral">{{ report.patientCategory || 'Direct' }}</span>
                         }
@@ -698,13 +699,23 @@ export class BillingListPage implements OnInit {
     }
   }
 
+  getCategoryIcon(cat?: string | null): string {
+    switch (cat) {
+      case 'CORPORATE': return 'building';
+      case 'INSURANCE': return 'shield';
+      case 'GOVERNMENT_SCHEME': return 'landmark';
+      case 'B2B_REFERRAL': return 'handshake';
+      default: return 'dot';
+    }
+  }
+
   getCategoryBadgeLabel(bill: Bill): string {
     switch (bill.patientCategory) {
-      case 'CORPORATE': return `🏢 Corporate${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
-      case 'INSURANCE': return `🛡️ Insurance${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
-      case 'GOVERNMENT_SCHEME': return `🏛️ Scheme${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
-      case 'B2B_REFERRAL': return `🤝 B2B${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
-      default: return '🟢 Direct';
+      case 'CORPORATE': return `Corporate${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
+      case 'INSURANCE': return `Insurance${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
+      case 'GOVERNMENT_SCHEME': return `Scheme${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
+      case 'B2B_REFERRAL': return `B2B${bill.sponsorName ? ' · ' + bill.sponsorName : ''}`;
+      default: return 'Direct';
     }
   }
 

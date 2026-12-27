@@ -5,11 +5,12 @@ import { RouterModule, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { PatientApiService } from '../../core/services/patient-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-patient-list',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   styles: [
     `
       /* Modal Styles */
@@ -403,7 +404,7 @@ import { PatientApiService } from '../../core/services/patient-api.service';
                 <span>Dispense & billing</span>
               </button>
               <button type="button" class="service" style="border-left: 3px solid #6366f1;" (click)="goService('ipd', selectedForBill())">
-                <b>🏥 IPD / Inpatient</b>
+                <b><hms-icon name="hospital" /> IPD / Inpatient</b>
                 <span>Admission & bed allocation</span>
               </button>
               <button type="button" class="service" (click)="goService('home_collection', selectedForBill())">
@@ -438,7 +439,7 @@ import { PatientApiService } from '../../core/services/patient-api.service';
                   (click)="clearSearch()"
                   title="Clear search"
                 >
-                  ✕
+                  <hms-icon name="x" />
                 </button>
               }
             </div>

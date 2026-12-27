@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LabApiService } from '../../../core/services/lab-api.service';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 type Tab = 'TESTS' | 'PANEL' | 'BILL_ONLY';
 
@@ -18,7 +19,7 @@ const TYPE_LABEL: Record<string, string> = {
 @Component({
   selector: 'hms-test-list',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [IconComponent, FormsModule, RouterLink],
   template: `
     <div class="tl-page">
       <div class="tl-head">
@@ -114,7 +115,7 @@ const TYPE_LABEL: Record<string, string> = {
               @for (g of groups(); track g.name) {
                 <tr class="grp" (click)="toggle(g.name)">
                   <td colspan="9">
-                    <span class="caret" [class.closed]="collapsed().has(g.name)">▾</span
+                    <span class="caret" [class.closed]="collapsed().has(g.name)"><hms-icon name="chevron-down" /></span
                     >{{ g.name }} <span class="n">({{ g.items.length }})</span>
                   </td>
                 </tr>
@@ -149,7 +150,7 @@ const TYPE_LABEL: Record<string, string> = {
                           class="menu-btn"
                           (click)="menuFor.set(menuFor() === t.id ? null : t.id)"
                         >
-                          ⋮
+                          <hms-icon name="more-vertical" />
                         </button>
                         @if (menuFor() === t.id) {
                           <div class="menu">

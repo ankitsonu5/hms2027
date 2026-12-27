@@ -6,11 +6,12 @@ import { PatientApiService } from '../../core/services/patient-api.service';
 import { OrganizationApiService } from '../../core/services/organization-api.service';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'app-pending-reports',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   styles: [
     `
       .page-container {
@@ -381,8 +382,8 @@ import { catchError } from 'rxjs/operators';
           <label><input type="checkbox"> Select Top 100 Reports</label>
         </div>
         <div class="toolbar-right">
-          <button class="btn btn-primary">Print ▼</button>
-          <button class="btn btn-outline">Download Reports ▼</button>
+          <button class="btn btn-primary">Print <hms-icon name="chevron-down" /></button>
+          <button class="btn btn-outline">Download Reports <hms-icon name="chevron-down" /></button>
         </div>
       </div>
 
@@ -391,10 +392,10 @@ import { catchError } from 'rxjs/operators';
           <thead>
             <tr>
               <th style="width: 40px"></th>
-              <th>Patient Name ▼</th>
-              <th>Test Name ▼</th>
-              <th>Org Name ▼</th>
-              <th>Referral ▼</th>
+              <th>Patient Name <hms-icon name="chevron-down" /></th>
+              <th>Test Name <hms-icon name="chevron-down" /></th>
+              <th>Org Name <hms-icon name="chevron-down" /></th>
+              <th>Referral <hms-icon name="chevron-down" /></th>
               <th style="width: 80px"></th>
             </tr>
           </thead>
@@ -432,14 +433,14 @@ import { catchError } from 'rxjs/operators';
               </div>
               
               <div class="pdf-toolbar">
-                <span>≡</span>
+                <span><hms-icon name="menu" /></span>
                 <span style="margin-left: 16px;">{{ selectedReport()?.patientName }}...</span>
                 <span style="margin-left: 16px; background: #555; padding: 2px 8px; border-radius: 4px;">1 / 2</span>
                 <span style="margin-left: 16px;">56%</span>
-                <span style="margin-left: auto;">⟳</span>
-                <span style="margin-left: 16px;">⬇</span>
-                <span style="margin-left: 16px;">🖨</span>
-                <span style="margin-left: 16px;">⋮</span>
+                <span style="margin-left: auto;"><hms-icon name="refresh" /></span>
+                <span style="margin-left: 16px;"><hms-icon name="download" /></span>
+                <span style="margin-left: 16px;"><hms-icon name="printer" /></span>
+                <span style="margin-left: 16px;"><hms-icon name="more-vertical" /></span>
               </div>
               
               <div class="pdf-viewer">

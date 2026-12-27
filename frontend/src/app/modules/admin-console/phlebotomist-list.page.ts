@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/phlebotomist-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-phlebotomist-list',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
   styles: [
     `
       .page-container {
@@ -364,13 +365,13 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
         </div>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <a routerLink="/registration/home-collection/collections" class="btn btn-outline" style="text-decoration: none;">
-            🏠 Home Collections
+            <hms-icon name="home" /> Home Collections
           </a>
           <a routerLink="/registration/home-collection/calendar" class="btn btn-outline" style="text-decoration: none;">
-            📅 Calendar
+            <hms-icon name="calendar" /> Calendar
           </a>
           <a routerLink="/registration/home-collection/phlebotomist-dashboard" class="btn btn-outline" style="text-decoration: none;">
-            📊 Dashboard
+            <hms-icon name="chart" /> Dashboard
           </a>
           <button class="btn btn-primary" (click)="openAddModal()">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -384,7 +385,7 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
         <!-- Toolbar -->
         <div class="toolbar">
           <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><hms-icon name="search" /></span>
             <input
               type="text"
               placeholder="Search by name, ID, phone, zone..."
@@ -436,7 +437,7 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
               } @else if (filteredPhlebotomists().length === 0) {
                 <tr>
                   <td colspan="8" style="text-align: center; padding: 48px; color: #64748b;">
-                    <div style="font-size: 28px; margin-bottom: 8px;">👨‍⚕️</div>
+                    <div style="font-size: 28px; margin-bottom: 8px;"><hms-icon name="user-medical" /></div>
                     <div style="font-weight: 600; font-size: 15px; color: #0f172a;">No Phlebotomists Found</div>
                     <div style="font-size: 13px; margin: 4px 0 16px 0; color: #94a3b8;">
                       Click the button below to register your first phlebotomist.
@@ -470,7 +471,7 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
                   <!-- Zone -->
                   <td>
                     <div class="zone-badge">
-                      <span style="color: #ef4444;">📍</span>
+                      <span style="color: #ef4444;"><hms-icon name="map-pin" /></span>
                       <span>{{ ph.zone || 'Unassigned' }}</span>
                     </div>
                   </td>
@@ -505,10 +506,10 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
                   <td style="text-align: right;">
                     <div class="action-btns">
                       <button class="btn btn-icon" (click)="openEditModal(ph)" title="Edit Phlebotomist">
-                        ✏️ Edit
+                        <hms-icon name="pencil" /> Edit
                       </button>
                       <button class="btn btn-icon btn-danger" (click)="deletePhlebo(ph)" title="Delete Phlebotomist">
-                        🗑️ Delete
+                        <hms-icon name="trash" /> Delete
                       </button>
                     </div>
                   </td>
@@ -525,7 +526,7 @@ import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/p
           <div class="modal-card">
             <div class="modal-header">
               <h2 class="modal-title">{{ isEditing() ? 'Edit Phlebotomist Details' : 'Add New Phlebotomist' }}</h2>
-              <button class="btn-icon" (click)="closeModal()">✕</button>
+              <button class="btn-icon" (click)="closeModal()"><hms-icon name="x" /></button>
             </div>
 
             <form [formGroup]="phleboForm" (ngSubmit)="savePhlebotomist()">

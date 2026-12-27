@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { PatientApiService } from '../../core/services/patient-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-patient-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   styles: [
     `
       .page {
@@ -420,7 +421,8 @@ import { PatientApiService } from '../../core/services/patient-api.service';
                   {{ saving ? 'Saving…' : 'Save Only' }}
                 </button>
                 <button type="submit" class="btn btn-primary" [disabled]="saving">
-                  {{ saving ? 'Saving…' : 'Save & Start OPD →' }}
+                  {{ saving ? 'Saving…' : 'Save & Start OPD' }}
+                  @if (!saving) { <hms-icon name="arrow-right" /> }
                 </button>
               }
             </div>

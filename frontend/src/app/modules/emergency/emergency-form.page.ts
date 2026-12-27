@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { EmergencyApiService } from '../../core/services/emergency-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-emergency-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule],
+  imports: [IconComponent, CommonModule, RouterModule, ReactiveFormsModule],
   styles: [
     `
       .page-wrap {
@@ -418,7 +419,7 @@ import { EmergencyApiService } from '../../core/services/emergency-api.service';
   template: `
     <div class="page-wrap">
       <div class="page-header">
-        <button class="btn-back" (click)="goBack()">← Back</button>
+        <button class="btn-back" (click)="goBack()"><hms-icon name="arrow-left" /> Back</button>
         <h1 class="page-title">{{ isEdit ? 'Edit Emergency' : 'New Emergency' }}</h1>
       </div>
 
@@ -727,7 +728,7 @@ import { EmergencyApiService } from '../../core/services/emergency-api.service';
                       </div>
                       <div>
                         <button type="button" class="btn-remove" (click)="removeDrug($index)">
-                          ✕
+                          <hms-icon name="x" />
                         </button>
                       </div>
                     </div>

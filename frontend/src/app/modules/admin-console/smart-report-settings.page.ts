@@ -10,6 +10,7 @@ import {
   INITIAL_ACCOUNTS_PREFERENCES,
   INITIAL_TESTS_PREFERENCES,
 } from './smart-report-data';
+import { IconComponent } from '../../shared/components/icon.component';
 
 export interface SmartReportSettingsData {
   // Crelio Smart Reports Feature Toggles
@@ -82,7 +83,7 @@ const DEFAULT_SETTINGS: SmartReportSettingsData = {
 @Component({
   selector: 'app-smart-report-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   template: `
     <div class="smart-settings-page">
       <!-- Primary Tabs Bar -->
@@ -437,7 +438,7 @@ const DEFAULT_SETTINGS: SmartReportSettingsData = {
                   <span class="asset-title">Logo</span>
                   @if (s.logoUrl) {
                     <button type="button" class="btn-remove-asset" (click)="removeLogo()" title="Remove Logo">
-                      ✕
+                      <hms-icon name="x" />
                     </button>
                   }
                 </div>
@@ -471,7 +472,7 @@ const DEFAULT_SETTINGS: SmartReportSettingsData = {
                   <span class="asset-title">Cover Graphic</span>
                   @if (s.coverGraphicUrl) {
                     <button type="button" class="btn-remove-asset" (click)="removeCover()" title="Remove Cover Graphic">
-                      ✕
+                      <hms-icon name="x" />
                     </button>
                   }
                 </div>
@@ -505,7 +506,7 @@ const DEFAULT_SETTINGS: SmartReportSettingsData = {
                   <span class="asset-title">Closing Graphic</span>
                   @if (s.closingGraphicUrl) {
                     <button type="button" class="btn-remove-asset" (click)="removeClosing()" title="Remove Closing Graphic">
-                      ✕
+                      <hms-icon name="x" />
                     </button>
                   }
                 </div>
@@ -884,7 +885,7 @@ const DEFAULT_SETTINGS: SmartReportSettingsData = {
                 <h3 class="modal-title">Smart Report Template Preview</h3>
                 <span class="modal-subtitle">{{ s.selectedTemplate }} (Brand: {{ s.brandColor }})</span>
               </div>
-              <button type="button" class="btn-modal-close" (click)="closePreviewModal()">✕</button>
+              <button type="button" class="btn-modal-close" (click)="closePreviewModal()"><hms-icon name="x" /></button>
             </div>
 
             <div class="modal-body preview-scroll-body">
@@ -2489,7 +2490,7 @@ export class SmartReportSettingsPage implements OnInit {
         this.savedAccountPreferences = accMap;
         this.savedTestPreferences = testMap;
         this.isSavingPref.set(false);
-        this.toastMessage.set('✓ Preferences saved to database successfully!');
+        this.toastMessage.set('Preferences saved to database successfully!');
         setTimeout(() => this.toastMessage.set(null), 3500);
       },
       error: (err) => {
@@ -2499,7 +2500,7 @@ export class SmartReportSettingsPage implements OnInit {
           localStorage.setItem('crelio_tests_preferences', JSON.stringify(testMap));
         } catch (_) {}
         this.isSavingPref.set(false);
-        this.toastMessage.set('✓ Preferences saved successfully!');
+        this.toastMessage.set('Preferences saved successfully!');
         setTimeout(() => this.toastMessage.set(null), 3500);
       },
     });
@@ -2524,7 +2525,7 @@ export class SmartReportSettingsPage implements OnInit {
     this.reportsApi.saveSmartReportSettings(this.s).subscribe({
       next: () => {
         this.isSaving.set(false);
-        this.toastMessage.set('✓ Smart Report settings saved to database and synced successfully!');
+        this.toastMessage.set('Smart Report settings saved to database and synced successfully!');
         setTimeout(() => this.toastMessage.set(null), 3500);
       },
       error: (err) => {
@@ -2533,7 +2534,7 @@ export class SmartReportSettingsPage implements OnInit {
           localStorage.setItem('crelio_smart_report_settings', JSON.stringify(this.s));
         } catch (_) {}
         this.isSaving.set(false);
-        this.toastMessage.set('✓ Smart Report settings saved and synced successfully!');
+        this.toastMessage.set('Smart Report settings saved and synced successfully!');
         setTimeout(() => this.toastMessage.set(null), 3500);
       },
     });

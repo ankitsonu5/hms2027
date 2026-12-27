@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { LabApiService } from '../../core/services/lab-api.service';
 import { ResultFlag, flagValue } from './lab-range';
+import { IconComponent } from '../../shared/components/icon.component';
 
 export type Line =
   | { kind: 'category'; label: string; breakBefore: boolean }
@@ -45,7 +46,7 @@ const PAGE_NO_MM = 7;
 @Component({
   selector: 'hms-lab-report-print',
   standalone: true,
-  imports: [DatePipe, NgTemplateOutlet],
+  imports: [IconComponent, DatePipe, NgTemplateOutlet],
   templateUrl: './lab-report-print.page.html',
   styleUrl: './lab-report-print.page.scss',
 })

@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } 
 import { RouterLink } from '@angular/router';
 import { PhlebotomistApiService, PhlebotomistModel } from '../../core/services/phlebotomist-api.service';
 import { HomeCollectionService } from '../../core/services/home-collection.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 interface SamplePickupTask {
   id: string;
@@ -20,7 +21,7 @@ interface SamplePickupTask {
 @Component({
   selector: 'hms-phlebotomist-dashboard',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
   styles: [
     `
       .page-container {
@@ -416,13 +417,13 @@ interface SamplePickupTask {
         </div>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <a routerLink="/registration/home-collection/collections" class="btn btn-outline" style="text-decoration: none;">
-            🏠 Home Collections
+            <hms-icon name="home" /> Home Collections
           </a>
           <a routerLink="/registration/home-collection/calendar" class="btn btn-outline" style="text-decoration: none;">
-            📅 Calendar
+            <hms-icon name="calendar" /> Calendar
           </a>
           <a routerLink="/registration/home-collection/phlebotomists" class="btn btn-primary" style="text-decoration: none;">
-            👨‍⚕️ Phlebotomists
+            <hms-icon name="user-medical" /> Phlebotomists
           </a>
         </div>
       </div>
@@ -430,7 +431,7 @@ interface SamplePickupTask {
       <!-- Top KPI Summary Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-icon blue">👨‍⚕️</div>
+          <div class="kpi-icon blue"><hms-icon name="user-medical" /></div>
           <div>
             <div class="kpi-value">{{ phlebotomists().length }}</div>
             <div class="kpi-label">Total Phlebotomists</div>
@@ -438,7 +439,7 @@ interface SamplePickupTask {
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon green">🟢</div>
+          <div class="kpi-icon green"><hms-icon name="dot" style="color:#16a34a" /></div>
           <div>
             <div class="kpi-value">{{ countByStatus('AVAILABLE') }}</div>
             <div class="kpi-label">Available / On Duty</div>
@@ -446,7 +447,7 @@ interface SamplePickupTask {
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon amber">🛵</div>
+          <div class="kpi-icon amber"><hms-icon name="bike" /></div>
           <div>
             <div class="kpi-value">{{ countByStatus('ON_FIELD') }}</div>
             <div class="kpi-label">On Field (Collecting)</div>
@@ -454,7 +455,7 @@ interface SamplePickupTask {
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon purple">🩸</div>
+          <div class="kpi-icon purple"><hms-icon name="droplet" /></div>
           <div>
             <div class="kpi-value">{{ totalSamplesCollectedToday() }}</div>
             <div class="kpi-label">Samples Collected Today</div>
@@ -467,7 +468,7 @@ interface SamplePickupTask {
         <!-- Toolbar -->
         <div class="toolbar">
           <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><hms-icon name="search" /></span>
             <input
               type="text"
               placeholder="Search by name, ID, phone, zone..."
@@ -540,7 +541,7 @@ interface SamplePickupTask {
                   <!-- Zone -->
                   <td>
                     <div class="zone-tag">
-                      <span style="color: #ef4444;">📍</span>
+                      <span style="color: #ef4444;"><hms-icon name="map-pin" /></span>
                       <span>{{ ph.zone || 'Unassigned' }}</span>
                     </div>
                     <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
@@ -572,22 +573,22 @@ interface SamplePickupTask {
                       (ngModelChange)="changeStatus(ph, $event)"
                       style="border: none; background: transparent; font-weight: 600; cursor: pointer;"
                     >
-                      <option value="AVAILABLE">🟢 Available</option>
-                      <option value="ON_FIELD">🛵 On Field</option>
-                      <option value="OFF_DUTY">⚪ Off Duty</option>
-                      <option value="ON_LEAVE">🔴 On Leave</option>
+                      <option value="AVAILABLE">Available</option>
+                      <option value="ON_FIELD">On Field</option>
+                      <option value="OFF_DUTY">Off Duty</option>
+                      <option value="ON_LEAVE">On Leave</option>
                     </select>
                   </td>
 
                   <!-- Rating -->
                   <td>
-                    <span style="color: #f59e0b; font-weight: 700;">★ {{ ph.rating || 4.8 }}</span>
+                    <span style="color: #f59e0b; font-weight: 700;"><hms-icon name="star" /> {{ ph.rating || 4.8 }}</span>
                   </td>
 
                   <!-- Action Buttons -->
                   <td style="text-align: right;">
                     <button class="btn btn-outline btn-sm" (click)="viewPickups(ph)" title="View today's sample collection assignments">
-                      📋 Pickups
+                      <hms-icon name="clipboard" /> Pickups
                     </button>
                   </td>
                 </tr>
@@ -606,7 +607,7 @@ interface SamplePickupTask {
                 <div style="font-size: 18px; font-weight: 700;">{{ selectedPhlebo()?.name }}</div>
                 <div style="font-size: 12px; color: #94a3b8;">{{ selectedPhlebo()?.employeeId }} • {{ selectedPhlebo()?.phone }}</div>
               </div>
-              <button class="btn-icon" style="color: #fff;" (click)="closeDrawer()">✕</button>
+              <button class="btn-icon" style="color: #fff;" (click)="closeDrawer()"><hms-icon name="x" /></button>
             </div>
 
             <div class="drawer-body">
@@ -621,7 +622,7 @@ interface SamplePickupTask {
                   <div style="font-size: 11px; color: #64748b;">Max Capacity</div>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
-                  <div style="font-size: 18px; font-weight: 700; color: #f59e0b;">★ {{ selectedPhlebo()?.rating || 4.8 }}</div>
+                  <div style="font-size: 18px; font-weight: 700; color: #f59e0b;"><hms-icon name="star" /> {{ selectedPhlebo()?.rating || 4.8 }}</div>
                   <div style="font-size: 11px; color: #64748b;">Patient Rating</div>
                 </div>
               </div>
@@ -629,15 +630,15 @@ interface SamplePickupTask {
               <!-- Cold Chain Kit Inventory Checklist -->
               <div class="kit-box">
                 <div class="kit-title">
-                  <span>🧊</span>
+                  <span><hms-icon name="snowflake" /></span>
                   <span>Phlebotomy Collection Kit (Cold Chain Certified)</span>
                 </div>
                 <div class="kit-tags">
-                  <span class="kit-tag">💜 EDTA (Purple)</span>
-                  <span class="kit-tag">💛 SST Gel (Gold)</span>
-                  <span class="kit-tag">🩶 Fluoride (Grey)</span>
-                  <span class="kit-tag">🧴 Tourniquet & Swabs</span>
-                  <span class="kit-tag">❄️ Ice Box Temp: 4.2°C (Optimal)</span>
+                  <span class="kit-tag"><hms-icon name="dot" style="color:#7e22ce" /> EDTA (Purple)</span>
+                  <span class="kit-tag"><hms-icon name="dot" style="color:#ca8a04" /> SST Gel (Gold)</span>
+                  <span class="kit-tag"><hms-icon name="dot" style="color:#6b7280" /> Fluoride (Grey)</span>
+                  <span class="kit-tag"><hms-icon name="droplet" /> Tourniquet & Swabs</span>
+                  <span class="kit-tag"><hms-icon name="snowflake" /> Ice Box Temp: 4.2°C (Optimal)</span>
                 </div>
               </div>
 
@@ -682,17 +683,17 @@ interface SamplePickupTask {
                   </div>
 
                   <div class="task-detail">
-                    <span>📍</span>
+                    <span><hms-icon name="map-pin" /></span>
                     <span>{{ task.address }}</span>
                   </div>
 
                   <div class="task-detail">
-                    <span>🧪</span>
+                    <span><hms-icon name="flask" /></span>
                     <span><strong>Tests:</strong> {{ task.tests }}</span>
                   </div>
 
                   <div class="task-detail">
-                    <span>🩸</span>
+                    <span><hms-icon name="droplet" /></span>
                     <span><strong>Tubes:</strong> {{ task.tubesRequired }}</span>
                   </div>
 
@@ -701,7 +702,7 @@ interface SamplePickupTask {
                       {{ task.status.replace('_', ' ') }}
                     </span>
                     <a href="tel:{{ task.patientPhone }}" class="btn btn-outline btn-sm" style="font-size: 11px;">
-                      📞 Call Patient
+                      <hms-icon name="phone" /> Call Patient
                     </a>
                   </div>
                 </div>

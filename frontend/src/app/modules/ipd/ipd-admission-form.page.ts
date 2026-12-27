@@ -6,11 +6,12 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { IpdApiService } from '../../core/services/ipd-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { ClinicianService } from '../../core/services/clinician.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-ipd-admission-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, RouterModule],
   template: `
     <div class="form-page">
       <!-- Header -->
@@ -61,7 +62,7 @@ import { ClinicianService } from '../../core/services/clinician.service';
                     <option value="">— Search / Choose Registered Patient —</option>
                     @for (pat of patients(); track pat.id) {
                       <option [value]="pat.id" [selected]="selectedPatient()?.id === pat.id">
-                        {{ pat.firstName }} {{ pat.lastName }} ({{ pat.uhid || 'No UHID' }}) - 📞 {{ pat.phone }}
+                        {{ pat.firstName }} {{ pat.lastName }} ({{ pat.uhid || 'No UHID' }}) - <hms-icon name="phone" /> {{ pat.phone }}
                       </option>
                     }
                   </select>
@@ -71,14 +72,14 @@ import { ClinicianService } from '../../core/services/clinician.service';
                       <div>
                         <strong>{{ selectedPatient()?.firstName }} {{ selectedPatient()?.lastName }}</strong>
                         <div style="font-size:0.8rem; color:#475569;">
-                          UHID: {{ selectedPatient()?.uhid }} • {{ getPatientAgeGender(selectedPatient()) }} • 📞 {{ selectedPatient()?.phone }}
+                          UHID: {{ selectedPatient()?.uhid }} • {{ getPatientAgeGender(selectedPatient()) }} • <hms-icon name="phone" /> {{ selectedPatient()?.phone }}
                         </div>
                         <div style="font-size:0.75rem; color:#64748b;">
                           City: {{ selectedPatient()?.city || 'Varanasi' }} • Category: {{ selectedPatient()?.category || 'DIRECT' }}
                         </div>
                       </div>
                       <span style="font-size:0.75rem; background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:9999px; font-weight:bold;">
-                        ✓ Patient Selected
+                        <hms-icon name="check" /> Patient Selected
                       </span>
                     </div>
                   } @else {

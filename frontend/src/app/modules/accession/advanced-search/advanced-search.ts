@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 @Component({
   selector: 'app-advanced-search',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   template: `
     <div class="page-wrap">
       
@@ -20,12 +21,12 @@ import { CommonModule } from '@angular/common';
           
           <div class="input-group">
             <input type="text" class="form-control" placeholder="Enter referral name">
-            <button class="btn btn-outline" (click)="alert('List clicked')">List ▾</button>
+            <button class="btn btn-outline" (click)="alert('List clicked')">List <hms-icon name="chevron-down" /></button>
           </div>
 
           <div class="input-group">
             <input type="text" class="form-control" placeholder="Enter organization name">
-            <button class="btn btn-outline" (click)="alert('List clicked')">List ▾</button>
+            <button class="btn btn-outline" (click)="alert('List clicked')">List <hms-icon name="chevron-down" /></button>
           </div>
         </div>
 
@@ -34,7 +35,7 @@ import { CommonModule } from '@angular/common';
           <div class="actions">
             <a href="#" class="more-options" (click)="$event.preventDefault(); alert('More options')">More Options</a>
             <div class="date-picker">
-              📅 October 6, 2026 12:00 AM - October 6, 2026 11:59 PM ▾
+              <hms-icon name="calendar" /> October 6, 2026 12:00 AM - October 6, 2026 11:59 PM <hms-icon name="chevron-down" />
             </div>
             <button class="btn btn-primary" (click)="alert('Search executed')">Search</button>
           </div>

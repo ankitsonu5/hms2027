@@ -8,11 +8,12 @@ import {
   ZONES,
   TIME_SLOTS,
 } from '../../core/services/home-collection.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-home-collection-calendar',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
   styles: [
     `
       :host {
@@ -513,13 +514,13 @@ import {
       </div>
       <div style="display: flex; gap: 8px;">
         <a routerLink="/registration/home-collection/collections" class="btn btn-outline">
-          📋 Collections List
+          <hms-icon name="clipboard" /> Collections List
         </a>
         <a routerLink="/registration/home-collection/phlebotomist-dashboard" class="btn btn-outline">
-          📊 Phlebotomist Dashboard
+          <hms-icon name="chart" /> Phlebotomist Dashboard
         </a>
         <a routerLink="/registration/home-collection/phlebotomists" class="btn btn-outline">
-          👨‍⚕️ Phlebotomists
+          <hms-icon name="user-medical" /> Phlebotomists
         </a>
       </div>
     </div>
@@ -528,7 +529,7 @@ import {
     <div class="calendar-page-header">
       <div class="page-title-group">
         <h1>
-          <span>📅</span> Home Collection Calendar
+          <span><hms-icon name="calendar" /></span> Home Collection Calendar
         </h1>
         <div class="page-subtitle">
           Interactive schedule of doorstep specimen collections, route planning, and phlebotomist workload.
@@ -582,7 +583,7 @@ import {
           <span class="kpi-label">Total Pickups</span>
           <span class="kpi-value">{{ kpiTotal() }}</span>
         </div>
-        <div class="kpi-icon-box">📦</div>
+        <div class="kpi-icon-box"><hms-icon name="package" /></div>
       </div>
 
       <div class="kpi-card card-completed">
@@ -590,7 +591,7 @@ import {
           <span class="kpi-label">Delivered to Lab</span>
           <span class="kpi-value">{{ kpiDelivered() }}</span>
         </div>
-        <div class="kpi-icon-box">🧪</div>
+        <div class="kpi-icon-box"><hms-icon name="flask" /></div>
       </div>
 
       <div class="kpi-card card-pending">
@@ -598,7 +599,7 @@ import {
           <span class="kpi-label">Scheduled / In Transit</span>
           <span class="kpi-value">{{ kpiPending() }}</span>
         </div>
-        <div class="kpi-icon-box">🛵</div>
+        <div class="kpi-icon-box"><hms-icon name="bike" /></div>
       </div>
 
       <div class="kpi-card card-cancelled">
@@ -606,7 +607,7 @@ import {
           <span class="kpi-label">Cancelled</span>
           <span class="kpi-value">{{ kpiCancelled() }}</span>
         </div>
-        <div class="kpi-icon-box">✕</div>
+        <div class="kpi-icon-box"><hms-icon name="x" /></div>
       </div>
     </div>
 
@@ -673,7 +674,7 @@ import {
     <div class="day-details-container">
       <div class="day-details-header">
         <div class="day-details-title">
-          <span>📋</span> Pickups Scheduled for {{ formatPrettyDate(selectedDate()) }}
+          <span><hms-icon name="clipboard" /></span> Pickups Scheduled for {{ formatPrettyDate(selectedDate()) }}
           <span style="font-size: 12px; background: #eff6ff; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-weight: 700;">
             {{ selectedDayCollections().length }} Pickups
           </span>
@@ -687,7 +688,7 @@ import {
 
       @if (selectedDayCollections().length === 0) {
         <div class="empty-day-state">
-          <div style="font-size: 26px; margin-bottom: 6px;">🏠</div>
+          <div style="font-size: 26px; margin-bottom: 6px;"><hms-icon name="home" /></div>
           <div style="font-weight: 700; color: #0f172a;">No Pickups Scheduled for {{ formatPrettyDate(selectedDate()) }}</div>
           <div style="font-size: 13px; color: #94a3b8; margin: 4px 0 14px 0;">
             Phlebotomist routes are open on this date.
@@ -720,24 +721,24 @@ import {
                 <td>
                   <div style="font-weight: 600; color: #0f172a;">{{ col.patientName }}</div>
                   <div style="font-size: 11px; color: #64748b;">{{ col.patientId }} • {{ col.age }}y / {{ col.gender }}</div>
-                  <div style="font-size: 11px; color: #1e293b;">📞 {{ col.mobileNumber }}</div>
+                  <div style="font-size: 11px; color: #1e293b;"><hms-icon name="phone" /> {{ col.mobileNumber }}</div>
                 </td>
                 <td>
                   <div style="font-weight: 600; color: #2563eb;">{{ col.timeSlot }}</div>
                   @if (col.fastingRequired) {
-                    <span style="font-size: 10px; color: #b91c1c; font-weight: 700;">⚠️ Fasting required</span>
+                    <span style="font-size: 10px; color: #b91c1c; font-weight: 700;"><hms-icon name="alert" /> Fasting required</span>
                   }
                 </td>
                 <td>
                   <div style="font-weight: 600; color: #0f172a;">{{ col.zone }}</div>
-                  <div style="font-size: 11px; color: #64748b;">📍 {{ col.address }}</div>
+                  <div style="font-size: 11px; color: #64748b;"><hms-icon name="map-pin" /> {{ col.address }}</div>
                 </td>
                 <td>
                   <div style="font-size: 12px; color: #334155;">{{ col.tests.join(', ') }}</div>
                 </td>
                 <td>
                   <div style="font-weight: 600;">{{ col.phlebotomistName }}</div>
-                  <div style="font-size: 11px; color: #64748b;">📞 {{ col.phlebotomistPhone }}</div>
+                  <div style="font-size: 11px; color: #64748b;"><hms-icon name="phone" /> {{ col.phlebotomistPhone }}</div>
                 </td>
                 <td>
                   <span class="status-pill" [ngClass]="getStatusPillClass(col.status)">
@@ -746,7 +747,7 @@ import {
                 </td>
                 <td style="text-align: right;">
                   <button class="btn btn-outline btn-sm" (click)="openDetails(col)">
-                    👁️ View Details
+                    <hms-icon name="eye" /> View Details
                   </button>
                 </td>
               </tr>
@@ -762,14 +763,14 @@ import {
         <div class="modal-card" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h2 class="modal-title">Collection Details ({{ activeModalCollection()?.id }})</h2>
-            <button class="btn btn-outline btn-sm" (click)="closeDetails()">✕</button>
+            <button class="btn btn-outline btn-sm" (click)="closeDetails()"><hms-icon name="x" /></button>
           </div>
           <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
               <div>
                 <div style="font-size: 16px; font-weight: 700; color: #0f172a;">{{ activeModalCollection()?.patientName }}</div>
                 <div style="font-size: 12px; color: #64748b;">{{ activeModalCollection()?.patientId }} • {{ activeModalCollection()?.age }} yrs / {{ activeModalCollection()?.gender }}</div>
-                <div style="font-size: 12px; color: #1e293b; margin-top: 2px;">📞 {{ activeModalCollection()?.mobileNumber }}</div>
+                <div style="font-size: 12px; color: #1e293b; margin-top: 2px;"><hms-icon name="phone" /> {{ activeModalCollection()?.mobileNumber }}</div>
               </div>
               <span class="status-pill" [ngClass]="getStatusPillClass(activeModalCollection()?.status)">
                 {{ activeModalCollection()?.status }}
@@ -779,7 +780,7 @@ import {
             <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
               <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Doorstep Pickup Location</div>
               <div style="font-size: 13px; font-weight: 600; color: #0f172a; margin-top: 2px;">
-                📍 {{ activeModalCollection()?.address }}
+                <hms-icon name="map-pin" /> {{ activeModalCollection()?.address }}
               </div>
               @if (activeModalCollection()?.landmark) {
                 <div style="font-size: 12px; color: #64748b;">Landmark: {{ activeModalCollection()?.landmark }}</div>
@@ -793,16 +794,16 @@ import {
                 <div style="font-size: 13px; font-weight: 600;">{{ activeModalCollection()?.date }}</div>
                 <div style="font-size: 11px; color: #2563eb;">{{ activeModalCollection()?.timeSlot }}</div>
                 @if (activeModalCollection()?.fastingRequired) {
-                  <span style="font-size: 10px; color: #b91c1c; font-weight: 700;">⚠️ Fasting required</span>
+                  <span style="font-size: 10px; color: #b91c1c; font-weight: 700;"><hms-icon name="alert" /> Fasting required</span>
                 }
               </div>
 
               <div style="background: #f8fafc; padding: 10px; border-radius: 6px;">
                 <div style="font-size: 11px; color: #64748b;">Assigned Phlebotomist</div>
                 <div style="font-size: 13px; font-weight: 600;">{{ activeModalCollection()?.phlebotomistName }}</div>
-                <div style="font-size: 11px; color: #64748b;">📞 {{ activeModalCollection()?.phlebotomistPhone }}</div>
+                <div style="font-size: 11px; color: #64748b;"><hms-icon name="phone" /> {{ activeModalCollection()?.phlebotomistPhone }}</div>
                 @if (activeModalCollection()?.phlebotomistVehicle) {
-                  <div style="font-size: 10px; color: #94a3b8;">🛵 {{ activeModalCollection()?.phlebotomistVehicle }}</div>
+                  <div style="font-size: 10px; color: #94a3b8;"><hms-icon name="bike" /> {{ activeModalCollection()?.phlebotomistVehicle }}</div>
                 }
               </div>
             </div>
@@ -814,7 +815,7 @@ import {
 
             <div style="margin-bottom: 12px;">
               <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Tubes Required:</div>
-              <div style="font-size: 13px; color: #854d0e;">🧪 {{ activeModalCollection()?.tubesRequired?.join(', ') }}</div>
+              <div style="font-size: 13px; color: #854d0e;"><hms-icon name="flask" /> {{ activeModalCollection()?.tubesRequired?.join(', ') }}</div>
             </div>
 
             @if (activeModalCollection()?.specialInstructions) {
@@ -826,7 +827,7 @@ import {
             <div style="display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 12px;">
               <div><strong>Amount:</strong> ₹{{ activeModalCollection()?.totalAmount }} ({{ activeModalCollection()?.paymentStatus }})</div>
               @if (activeModalCollection()?.temperatureCelsius) {
-                <div style="color: #2563eb; font-weight: 600;">❄️ Temp: {{ activeModalCollection()?.temperatureCelsius }}°C</div>
+                <div style="color: #2563eb; font-weight: 600;"><hms-icon name="snowflake" /> Temp: {{ activeModalCollection()?.temperatureCelsius }}°C</div>
               }
             </div>
           </div>

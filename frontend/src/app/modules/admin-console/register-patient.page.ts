@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 
 import { API_BASE } from '../../core/api-base';
 import { OrganizationApiService } from '../../core/services/organization-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 interface Patient {
   id: string;
@@ -26,7 +27,7 @@ interface Patient {
 @Component({
   selector: 'hms-register-patient',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   styles: [
     `
       :host {
@@ -688,10 +689,10 @@ interface Patient {
                 <span class="prow__name">{{ p.firstName }} {{ p.lastName }}</span><br />
                 <span class="prow__meta">{{ p.uhid }} · {{ p.gender }} · {{ p.phone }}</span>
                 <span class="badge-category" [ngClass]="getCategoryBadgeClass(p.category)">
-                  {{ getCategoryLabel(p) }}
+                  <hms-icon [name]="getCategoryIcon(p.category)" /> {{ getCategoryLabel(p) }}
                 </span>
               </span>
-              <span class="prow__meta">Choose service →</span>
+              <span class="prow__meta">Choose service <hms-icon name="arrow-right" /></span>
             </button>
           }
         } @else {
@@ -718,7 +719,7 @@ interface Patient {
                   <span class="prow__name">{{ p.firstName }} {{ p.lastName }}</span><br />
                   <span class="prow__meta">{{ p.uhid }} · {{ p.gender }} · {{ p.phone }}</span>
                   <span class="badge-category" [ngClass]="getCategoryBadgeClass(p.category)">
-                    {{ getCategoryLabel(p) }}
+                    <hms-icon [name]="getCategoryIcon(p.category)" /> {{ getCategoryLabel(p) }}
                   </span>
                 </span>
               </button>
@@ -732,7 +733,7 @@ interface Patient {
         <section class="panel panel--category">
           <div class="panel__head">
             <div class="panel__title">
-              <span class="panel__icon">🏷️</span>
+              <span class="panel__icon"><hms-icon name="tag" /></span>
               <div>
                 <h3>Patient Billing Category</h3>
                 <p class="panel__hint">Select whether this patient pays direct cash or is sponsored on credit (Corporate, Insurance, Govt Scheme, B2B).</p>
@@ -744,7 +745,7 @@ interface Patient {
             @for (cat of categories; track cat.value) {
               <label class="cat-card" [class.selected]="m.category === cat.value">
                 <input type="radio" name="category" [value]="cat.value" [(ngModel)]="m.category" (change)="onCategoryChange()" />
-                <span class="cat-card__icon">{{ cat.icon }}</span>
+                <span class="cat-card__icon"><hms-icon [name]="cat.icon" /></span>
                 <span class="cat-card__content">
                   <span class="cat-card__title">{{ cat.label }}</span>
                   <span class="cat-card__desc">{{ cat.desc }}</span>
@@ -756,7 +757,7 @@ interface Patient {
           @if (m.category !== 'DIRECT') {
             <div class="credit-box">
               <div class="credit-box__header">
-                <span class="credit-badge">💳 CREDIT PATIENT</span>
+                <span class="credit-badge"><hms-icon name="card" /> CREDIT PATIENT</span>
                 <span class="credit-note">All subsequent OPD, Lab investigations, and Pharmacy bills will automatically inherit this credit sponsor.</span>
               </div>
 
@@ -1093,11 +1094,11 @@ export class RegisterPatientPage implements OnInit {
     { value: 'OTHER', label: 'Other' },
   ];
   categories = [
-    { value: 'DIRECT', label: 'Direct / Cash', icon: '🟢', desc: 'Standard counter payment' },
-    { value: 'CORPORATE', label: 'Corporate', icon: '🏢', desc: 'Company credit tie-up' },
-    { value: 'INSURANCE', label: 'Insurance / TPA', icon: '🛡️', desc: 'Cashless health insurance' },
-    { value: 'GOVERNMENT_SCHEME', label: 'Govt Scheme', icon: '🏛️', desc: 'PMJAY, CGHS, ECHS, etc.' },
-    { value: 'B2B_REFERRAL', label: 'B2B Partner', icon: '🤝', desc: 'Referring lab / hospital' },
+    { value: 'DIRECT', label: 'Direct / Cash', icon: 'wallet', desc: 'Standard counter payment' },
+    { value: 'CORPORATE', label: 'Corporate', icon: 'building', desc: 'Company credit tie-up' },
+    { value: 'INSURANCE', label: 'Insurance / TPA', icon: 'shield', desc: 'Cashless health insurance' },
+    { value: 'GOVERNMENT_SCHEME', label: 'Govt Scheme', icon: 'landmark', desc: 'PMJAY, CGHS, ECHS, etc.' },
+    { value: 'B2B_REFERRAL', label: 'B2B Partner', icon: 'handshake', desc: 'Referring lab / hospital' },
   ];
   countries = ['India', 'Nepal', 'Bhutan', 'Bangladesh', 'Sri Lanka', 'United Arab Emirates', 'Other'];
 
@@ -1189,13 +1190,23 @@ export class RegisterPatientPage implements OnInit {
     }
   }
 
+  getCategoryIcon(cat?: string | null): string {
+    switch (cat) {
+      case 'CORPORATE': return 'building';
+      case 'INSURANCE': return 'shield';
+      case 'GOVERNMENT_SCHEME': return 'landmark';
+      case 'B2B_REFERRAL': return 'handshake';
+      default: return 'dot';
+    }
+  }
+
   getCategoryLabel(p: Patient): string {
     switch (p.category) {
-      case 'CORPORATE': return `🏢 Corporate${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
-      case 'INSURANCE': return `🛡️ Insurance${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
-      case 'GOVERNMENT_SCHEME': return `🏛️ Scheme${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
-      case 'B2B_REFERRAL': return `🤝 B2B${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
-      default: return '🟢 Direct / Cash';
+      case 'CORPORATE': return `Corporate${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
+      case 'INSURANCE': return `Insurance${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
+      case 'GOVERNMENT_SCHEME': return `Scheme${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
+      case 'B2B_REFERRAL': return `B2B${p.sponsorName ? ' · ' + p.sponsorName : ''}`;
+      default: return 'Direct / Cash';
     }
   }
 

@@ -12,11 +12,12 @@ import {
 import { PhlebotomistModel } from '../../core/services/phlebotomist-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { BillingApiService } from '../../core/services/billing-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-home-collection-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
   styles: [
     `
       :host {
@@ -679,13 +680,13 @@ import { BillingApiService } from '../../core/services/billing-api.service';
       </div>
       <div style="display: flex; gap: 8px;">
         <a routerLink="/registration/home-collection/calendar" class="btn btn-outline">
-          📅 Collection Calendar
+          <hms-icon name="calendar" /> Collection Calendar
         </a>
         <a routerLink="/registration/home-collection/phlebotomist-dashboard" class="btn btn-outline">
-          📊 Phlebotomist Dashboard
+          <hms-icon name="chart" /> Phlebotomist Dashboard
         </a>
         <a routerLink="/registration/home-collection/phlebotomists" class="btn btn-outline">
-          👨‍⚕️ Phlebotomists
+          <hms-icon name="user-medical" /> Phlebotomists
         </a>
       </div>
     </div>
@@ -694,7 +695,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
     <div class="head-title">
       <div>
         <h1>
-          <span>🏠</span> Home Sample Collections
+          <span><hms-icon name="home" /></span> Home Sample Collections
         </h1>
         <div class="subtitle">
           Schedule, manage, and track doorstep specimen pickups, cold-chain monitoring, and phlebotomist field assignments.
@@ -708,7 +709,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
           </button>
         } @else {
           <button class="btn btn-outline" (click)="activeTab.set('list')">
-            ← Back to Collections List
+            <hms-icon name="arrow-left" /> Back to Collections List
           </button>
         }
       </div>
@@ -738,7 +739,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
       <!-- 4 Top KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-icon blue">📦</div>
+          <div class="kpi-icon blue"><hms-icon name="package" /></div>
           <div>
             <div class="kpi-value">{{ collections().length }}</div>
             <div class="kpi-label">Total Bookings</div>
@@ -746,7 +747,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon amber">⏳</div>
+          <div class="kpi-icon amber"><hms-icon name="hourglass" /></div>
           <div>
             <div class="kpi-value">{{ scheduledCount() }}</div>
             <div class="kpi-label">Scheduled / Pending</div>
@@ -754,7 +755,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon purple">🛵</div>
+          <div class="kpi-icon purple"><hms-icon name="bike" /></div>
           <div>
             <div class="kpi-value">{{ transitCount() }}</div>
             <div class="kpi-label">On Field / In Transit</div>
@@ -762,7 +763,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon green">🧪</div>
+          <div class="kpi-icon green"><hms-icon name="flask" /></div>
           <div>
             <div class="kpi-value">{{ deliveredCount() }}</div>
             <div class="kpi-label">Delivered to Lab (Completed)</div>
@@ -774,7 +775,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
       <div class="filter-card">
         <!-- Search -->
         <div class="search-box">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon"><hms-icon name="search" /></span>
           <input
             type="text"
             placeholder="Search patient, UHID, collection ID, mobile..."
@@ -785,7 +786,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         <!-- Date Dropdown Filter -->
         <div class="date-picker-wrap">
           <button class="date-trigger" (click)="toggleDatePopup()">
-            📅 <span>{{ formattedDateDisplay() }}</span> ▾
+            <hms-icon name="calendar" /> <span>{{ formattedDateDisplay() }}</span> <hms-icon name="chevron-down" />
           </button>
 
           @if (showDatePopup()) {
@@ -853,7 +854,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         </select>
 
         <button class="btn btn-outline btn-sm" (click)="resetFilters()">
-          ↺ Reset
+          <hms-icon name="refresh" /> Reset
         </button>
       </div>
 
@@ -877,7 +878,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
             @if (filteredCollections().length === 0) {
               <tr>
                 <td colspan="9" style="text-align: center; padding: 48px; color: #64748b;">
-                  <div style="font-size: 28px; margin-bottom: 8px;">🏠</div>
+                  <div style="font-size: 28px; margin-bottom: 8px;"><hms-icon name="home" /></div>
                   <div style="font-weight: 700; font-size: 15px; color: #0f172a;">No Home Collections Found</div>
                   <div style="font-size: 13px; margin: 4px 0 16px 0; color: #94a3b8;">
                     No home sample pickup requests match your filter criteria.
@@ -906,9 +907,9 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                 <td>
                   <div class="patient-name">{{ col.patientName }}</div>
                   <div class="patient-sub">{{ col.patientId }} • {{ col.age }}y / {{ col.gender }}</div>
-                  <div class="patient-sub">📞 <strong>{{ col.mobileNumber }}</strong></div>
+                  <div class="patient-sub"><hms-icon name="phone" /> <strong>{{ col.mobileNumber }}</strong></div>
                   <div class="addr-text">
-                    <span>📍</span>
+                    <span><hms-icon name="map-pin" /></span>
                     <span>{{ col.address }} @if (col.landmark) { ({{ col.landmark }}) }</span>
                   </div>
                 </td>
@@ -919,7 +920,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                   <div style="font-size: 11px; color: #2563eb; font-weight: 600;">{{ col.timeSlot }}</div>
                   @if (col.fastingRequired) {
                     <span style="font-size: 10px; background: #fee2e2; color: #b91c1c; font-weight: 700; padding: 1px 6px; border-radius: 4px; display: inline-block; margin-top: 3px;">
-                      ⚠️ Fasting 10-12h
+                      <hms-icon name="alert" /> Fasting 10-12h
                     </span>
                   }
                 </td>
@@ -933,7 +934,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                   </div>
                   <div style="margin-top: 4px;">
                     @for (tb of col.tubesRequired; track tb) {
-                      <span class="tube-tag" [ngClass]="getTubeClass(tb)">🧪 {{ tb }}</span>
+                      <span class="tube-tag" [ngClass]="getTubeClass(tb)"><hms-icon name="flask" /> {{ tb }}</span>
                     }
                   </div>
                 </td>
@@ -941,9 +942,9 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                 <!-- Phlebotomist -->
                 <td>
                   <div><strong>{{ col.phlebotomistName }}</strong></div>
-                  <div style="font-size: 11px; color: #64748b;">📞 {{ col.phlebotomistPhone }}</div>
+                  <div style="font-size: 11px; color: #64748b;"><hms-icon name="phone" /> {{ col.phlebotomistPhone }}</div>
                   @if (col.phlebotomistVehicle) {
-                    <div style="font-size: 10px; color: #94a3b8;">🛵 {{ col.phlebotomistVehicle }}</div>
+                    <div style="font-size: 10px; color: #94a3b8;"><hms-icon name="bike" /> {{ col.phlebotomistVehicle }}</div>
                   }
                 </td>
 
@@ -954,18 +955,18 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                     (ngModelChange)="onStatusChange(col, $event)"
                     style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; outline: none;"
                   >
-                    <option value="SCHEDULED">🔵 Scheduled</option>
-                    <option value="SAMPLE_COLLECTED">🟡 Sample Collected</option>
-                    <option value="IN_TRANSIT">🟣 In Transit</option>
-                    <option value="DELIVERED_TO_LAB">🟢 Delivered to Lab</option>
-                    <option value="CANCELLED">🔴 Cancelled</option>
+                    <option value="SCHEDULED">Scheduled</option>
+                    <option value="SAMPLE_COLLECTED">Sample Collected</option>
+                    <option value="IN_TRANSIT">In Transit</option>
+                    <option value="DELIVERED_TO_LAB">Delivered to Lab</option>
+                    <option value="CANCELLED">Cancelled</option>
                   </select>
                 </td>
 
                 <!-- Cold Chain Temp -->
                 <td>
                   @if (col.temperatureCelsius) {
-                    <span class="temp-tag">❄️ {{ col.temperatureCelsius }}°C</span>
+                    <span class="temp-tag"><hms-icon name="snowflake" /> {{ col.temperatureCelsius }}°C</span>
                   } @else {
                     <span style="font-size: 11px; color: #94a3b8;">Kit Ambient</span>
                   }
@@ -981,10 +982,10 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                 <td style="text-align: right;">
                   <div style="display: flex; gap: 6px; justify-content: flex-end;">
                     <button class="btn btn-outline btn-sm" (click)="viewDetails(col)" title="View Details">
-                      👁️ Details
+                      <hms-icon name="eye" /> Details
                     </button>
                     <button class="btn btn-outline btn-sm" (click)="printSlip(col)" title="Print Slip">
-                      🖨️ Slip
+                      <hms-icon name="printer" /> Slip
                     </button>
                   </div>
                 </td>
@@ -1180,7 +1181,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
             @if (selectedTests.length > 0) {
               <div style="margin-top: 12px; padding: 10px 14px; background: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe;">
                 <div style="font-size: 12px; font-weight: 700; color: #1e40af; margin-bottom: 4px;">
-                  🧪 Required Collection Tubes for Kit:
+                  <hms-icon name="flask" /> Required Collection Tubes for Kit:
                 </div>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                   @for (tube of computedTubes(); track tube) {
@@ -1234,7 +1235,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         <div class="modal-card" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h2 class="modal-title">Home Collection Details ({{ selectedCollection()?.id }})</h2>
-            <button class="btn btn-outline btn-sm" (click)="closeDetails()">✕</button>
+            <button class="btn btn-outline btn-sm" (click)="closeDetails()"><hms-icon name="x" /></button>
           </div>
           <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
@@ -1244,7 +1245,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                   {{ selectedCollection()?.patientId }} • {{ selectedCollection()?.age }} years / {{ selectedCollection()?.gender }}
                 </div>
                 <div style="font-size: 12px; color: #1e293b; margin-top: 2px;">
-                  📞 <strong>{{ selectedCollection()?.mobileNumber }}</strong>
+                  <hms-icon name="phone" /> <strong>{{ selectedCollection()?.mobileNumber }}</strong>
                 </div>
               </div>
               <span class="status-pill" [ngClass]="getStatusPillClass(selectedCollection()?.status)">
@@ -1255,7 +1256,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
             <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
               <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Doorstep Pickup Address</div>
               <div style="font-size: 13px; font-weight: 600; color: #0f172a; margin-top: 2px;">
-                📍 {{ selectedCollection()?.address }}
+                <hms-icon name="map-pin" /> {{ selectedCollection()?.address }}
               </div>
               @if (selectedCollection()?.landmark) {
                 <div style="font-size: 12px; color: #64748b;">Landmark: {{ selectedCollection()?.landmark }}</div>
@@ -1269,14 +1270,14 @@ import { BillingApiService } from '../../core/services/billing-api.service';
                 <div style="font-size: 13px; font-weight: 600;">{{ selectedCollection()?.date }}</div>
                 <div style="font-size: 11px; color: #2563eb;">{{ selectedCollection()?.timeSlot }}</div>
                 @if (selectedCollection()?.fastingRequired) {
-                  <span style="font-size: 10px; color: #b91c1c; font-weight: 700;">⚠️ Fasting required</span>
+                  <span style="font-size: 10px; color: #b91c1c; font-weight: 700;"><hms-icon name="alert" /> Fasting required</span>
                 }
               </div>
 
               <div style="background: #f8fafc; padding: 10px; border-radius: 6px;">
                 <div style="font-size: 11px; color: #64748b;">Assigned Phlebotomist</div>
                 <div style="font-size: 13px; font-weight: 600;">{{ selectedCollection()?.phlebotomistName }}</div>
-                <div style="font-size: 11px; color: #64748b;">📞 {{ selectedCollection()?.phlebotomistPhone }}</div>
+                <div style="font-size: 11px; color: #64748b;"><hms-icon name="phone" /> {{ selectedCollection()?.phlebotomistPhone }}</div>
                 @if (selectedCollection()?.phlebotomistVehicle) {
                   <div style="font-size: 10px; color: #94a3b8;">{{ selectedCollection()?.phlebotomistVehicle }}</div>
                 }
@@ -1296,7 +1297,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
               <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Vacutainer Specimen Tubes Required:</div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                 @for (tb of selectedCollection()?.tubesRequired; track tb) {
-                  <span class="tube-tag" [ngClass]="getTubeClass(tb)" style="font-size: 11px; padding: 3px 8px;">🧪 {{ tb }}</span>
+                  <span class="tube-tag" [ngClass]="getTubeClass(tb)" style="font-size: 11px; padding: 3px 8px;"><hms-icon name="flask" /> {{ tb }}</span>
                 }
               </div>
             </div>
@@ -1319,7 +1320,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
           </div>
           <div class="modal-footer">
             <button class="btn btn-outline" (click)="closeDetails()">Close</button>
-            <button class="btn btn-primary" (click)="printSlip(selectedCollection()!)">🖨️ Print Slip</button>
+            <button class="btn btn-primary" (click)="printSlip(selectedCollection()!)"><hms-icon name="printer" /> Print Slip</button>
           </div>
         </div>
       </div>
@@ -1331,7 +1332,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
         <div class="modal-card" style="max-width: 520px;" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h2 class="modal-title">Doorstep Sample Collection Slip</h2>
-            <button class="btn btn-outline btn-sm" (click)="closeSlip()">✕</button>
+            <button class="btn btn-outline btn-sm" (click)="closeSlip()"><hms-icon name="x" /></button>
           </div>
           <div class="modal-body">
             <div class="slip-card">
@@ -1382,7 +1383,7 @@ import { BillingApiService } from '../../core/services/billing-api.service';
           </div>
           <div class="modal-footer">
             <button class="btn btn-outline" (click)="closeSlip()">Close</button>
-            <button class="btn btn-primary" (click)="doPrint()">🖨️ Print Now</button>
+            <button class="btn btn-primary" (click)="doPrint()"><hms-icon name="printer" /> Print Now</button>
           </div>
         </div>
       </div>

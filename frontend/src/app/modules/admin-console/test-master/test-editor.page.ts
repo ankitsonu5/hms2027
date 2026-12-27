@@ -11,6 +11,7 @@ import {
   validateFormula,
 } from '../../laboratory/lab-range';
 import { NormalValueEditorComponent } from './normal-value-editor.component';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 type TestType = 'SINGLE' | 'MULTIPLE' | 'NESTED' | 'DOCUMENT' | 'PANEL' | 'BILL_ONLY';
 interface EditorParam extends TestParam {
@@ -72,7 +73,7 @@ let keySeq = 1;
 @Component({
   selector: 'hms-test-editor',
   standalone: true,
-  imports: [FormsModule, RouterLink, NormalValueEditorComponent],
+  imports: [IconComponent, FormsModule, RouterLink, NormalValueEditorComponent],
   templateUrl: './test-editor.page.html',
   styleUrl: './test-editor.page.scss',
 })

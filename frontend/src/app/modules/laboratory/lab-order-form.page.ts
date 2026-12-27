@@ -7,11 +7,12 @@ import { PatientApiService } from '../../core/services/patient-api.service';
 import { OrganizationApiService } from '../../core/services/organization-api.service';
 import { PatientPickerComponent } from '../../shared/components/patient-picker.component';
 import { DoctorPickerComponent } from '../../shared/components/doctor-picker.component';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-lab-order-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, FormsModule, PatientPickerComponent, DoctorPickerComponent],
+  imports: [IconComponent, CommonModule, RouterModule, ReactiveFormsModule, FormsModule, PatientPickerComponent, DoctorPickerComponent],
   styles: [
     `
       .page-wrap {
@@ -368,7 +369,7 @@ import { DoctorPickerComponent } from '../../shared/components/doctor-picker.com
     <div class="page-wrap">
       <!-- Header -->
       <div class="page-header">
-        <button class="back-btn" (click)="goBack()">← Back</button>
+        <button class="back-btn" (click)="goBack()"><hms-icon name="arrow-left" /> Back</button>
         <h1 class="page-title">{{ isEdit() ? 'Edit Lab Order' : 'New Test' }}</h1>
       </div>
 
@@ -413,7 +414,7 @@ import { DoctorPickerComponent } from '../../shared/components/doctor-picker.com
 
         @if (selectedPatient()?.category && selectedPatient()?.category !== 'DIRECT') {
           <div class="credit-banner">
-            <div class="credit-banner__badge">💳 CREDIT PATIENT</div>
+            <div class="credit-banner__badge"><hms-icon name="card" /> CREDIT PATIENT</div>
             <div class="credit-banner__info">
               <div><b>Category:</b> {{ selectedPatient()?.category }} · <b>Sponsor:</b> {{ selectedPatient()?.sponsorName || selectedPatient()?.organization || 'Corporate / Scheme Sponsor' }}</div>
               <div class="credit-banner__meta">

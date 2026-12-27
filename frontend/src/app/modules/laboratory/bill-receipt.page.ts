@@ -5,11 +5,12 @@ import { LabApiService } from '../../core/services/lab-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { BillingApiService } from '../../core/services/billing-api.service';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-lab-bill-receipt',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [IconComponent, CommonModule, RouterModule, FormsModule],
   styles: [
     `
       @media screen {
@@ -533,7 +534,7 @@ import { FormsModule } from '@angular/forms';
             <span style="font-size:12px; font-weight: 500; color: var(--text-primary); margin-right: 16px;">
               Note : This will update sample in outsource centre.
             </span>
-            <button class="btn" (click)="dummyAction('Print all Samples')">Print all Samples ⌄</button>
+            <button class="btn" (click)="dummyAction('Print all Samples')">Print all Samples <hms-icon name="chevron-down" /></button>
             <button class="btn btn-primary" style="background: #60a5fa; border-color: #60a5fa;" (click)="collectAndPrintAll()">Collect & Print All</button>
             <button class="btn btn-primary" (click)="receiveAndPrintAll()">Receive & Print All</button>
           </div>

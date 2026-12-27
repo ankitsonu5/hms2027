@@ -5,6 +5,7 @@ import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { OpdApiService } from '../../core/services/opd-api.service';
 import { PatientApiService } from '../../core/services/patient-api.service';
 import { BillingApiService } from '../../core/services/billing-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 export interface Doctor {
   id: string;
@@ -114,7 +115,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
 @Component({
   selector: 'hms-appointment-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
   styles: [
     `
       :host {
@@ -1118,7 +1119,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
     <!-- Top Breadcrumb & Navigation -->
     <div class="top-nav">
       <div class="crumb-bar">
-        <a routerLink="/registration">← Back to Registration</a>
+        <a routerLink="/registration"><hms-icon name="arrow-left" /> Back to Registration</a>
         <span>/</span>
         <span>Appointments</span>
         <span>/</span>
@@ -1144,7 +1145,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
           </button>
         } @else {
           <button class="btn btn-outline" (click)="activeTab.set('list')">
-            ← Back to Appointment List
+            <hms-icon name="arrow-left" /> Back to Appointment List
           </button>
         }
       </div>
@@ -1166,7 +1167,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
         [class.active]="activeTab() === 'form'"
         (click)="openAddForm()"
       >
-        <span>🏥 Add Appointment</span>
+        <span><hms-icon name="hospital" /> Add Appointment</span>
       </button>
     </div>
 
@@ -1381,7 +1382,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                       }
                     </div>
                     <div class="sub-info">
-                      {{ apt.patientId }} · {{ apt.gender }}, {{ apt.age }}y · 📞 {{ apt.mobileNumber }}
+                      {{ apt.patientId }} · {{ apt.gender }}, {{ apt.age }}y · <hms-icon name="phone" /> {{ apt.mobileNumber }}
                     </div>
                   </td>
 
@@ -1424,7 +1425,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                       [class.pill-completed]="apt.status === 'Completed'"
                       [class.pill-cancelled]="apt.status === 'Cancelled'"
                     >
-                      ● {{ apt.status }}
+                      <hms-icon name="dot" /> {{ apt.status }}
                     </span>
                   </td>
 
@@ -1447,7 +1448,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                       }
 
                       <button class="btn btn-outline btn-sm" title="Print Token Slip" (click)="$event.stopPropagation(); openSlip(apt)">
-                        🖨️ Print
+                        <hms-icon name="printer" /> Print
                       </button>
                     </div>
                   </td>
@@ -1496,7 +1497,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                         (mousedown)="clearUhidSearch()"
                         title="Clear search"
                       >
-                        ✕
+                        <hms-icon name="x" />
                       </button>
                     }
 
@@ -1509,7 +1510,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                           >
                             <div style="font-weight: 700; color: #1e40af; font-size: 12px;">{{ pat.uhid }}</div>
                             <div style="font-size: 11px; color: #475569;">
-                              {{ pat.name }} · {{ pat.gender }}, {{ pat.age }}y · 📞 {{ pat.mobileNumber }}
+                              {{ pat.name }} · {{ pat.gender }}, {{ pat.age }}y · <hms-icon name="phone" /> {{ pat.mobileNumber }}
                             </div>
                           </div>
                         }
@@ -1790,12 +1791,12 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
 
                 <div>
                   <div class="doc-meta-label">Available Timings</div>
-                  <div class="doc-meta-value">🕒 {{ d.availableTime }}</div>
+                  <div class="doc-meta-value"><hms-icon name="clock" /> {{ d.availableTime }}</div>
                 </div>
 
                 <div>
                   <div class="doc-meta-label">Consultation Room</div>
-                  <div class="doc-meta-value">🚪 {{ d.roomNo }}</div>
+                  <div class="doc-meta-value"><hms-icon name="door" /> {{ d.roomNo }}</div>
                 </div>
               </div>
             }
@@ -1849,7 +1850,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
           @if (queuedConsultations().length > 0) {
             <div class="section-block" style="background: #f0fdf4; border-color: #bbf7d0;">
               <div class="section-header" style="background: transparent; border-bottom: 1px solid #bbf7d0;">
-                <span class="sec-badge" style="background: #16a34a;">📋</span>
+                <span class="sec-badge" style="background: #16a34a;"><hms-icon name="clipboard" /></span>
                 <h2>Queued Consultations ({{queuedConsultations().length}})</h2>
               </div>
               <div class="detail-body" style="padding-top: 12px;">
@@ -1928,7 +1929,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
 
           <div style="display: flex; gap: 8px; justify-content: center; margin-top: 16px;">
             <button class="btn btn-primary btn-sm" (click)="printSlip()">
-              🖨️ Print Slip
+              <hms-icon name="printer" /> Print Slip
             </button>
             <button class="btn btn-outline btn-sm" (click)="closeSlip()">
               Close
@@ -1959,7 +1960,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                     [class.pill-completed]="apt.status === 'Completed'"
                     [class.pill-cancelled]="apt.status === 'Cancelled'"
                   >
-                    ● {{ apt.status }}
+                    <hms-icon name="dot" /> {{ apt.status }}
                   </span>
                   <span
                     class="pill"
@@ -1973,7 +1974,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                 <div class="detail-sub">{{ apt.patientId }} · Booked for {{ apt.date }} at {{ apt.time }}</div>
               </div>
             </div>
-            <button class="btn-close" (click)="closeDetails()" aria-label="Close modal">✕</button>
+            <button class="btn-close" (click)="closeDetails()" aria-label="Close modal"><hms-icon name="x" /></button>
           </div>
 
           <!-- Modal Body with 3 Sections -->
@@ -1999,7 +2000,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                 </div>
                 <div class="info-item">
                   <span class="info-k">Mobile Number</span>
-                  <span class="info-v">📞 {{ apt.mobileNumber }}</span>
+                  <span class="info-v"><hms-icon name="phone" /> {{ apt.mobileNumber }}</span>
                 </div>
                 <div class="info-item">
                   <span class="info-k">Email Address</span>
@@ -2029,7 +2030,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                 </div>
                 <div class="info-item">
                   <span class="info-k">Date & Time</span>
-                  <span class="info-v">📅 {{ apt.date }} at {{ apt.time }}</span>
+                  <span class="info-v"><hms-icon name="calendar" /> {{ apt.date }} at {{ apt.time }}</span>
                 </div>
                 <div class="info-item">
                   <span class="info-k">Appointment Type</span>
@@ -2069,13 +2070,13 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                 <span>Doctor Details</span>
               </div>
               <div class="doc-card-view">
-                <div class="doc-avatar">🩺</div>
+                <div class="doc-avatar"><hms-icon name="stethoscope" /></div>
                 <div style="flex: 1;">
                   <div class="doc-name-lg">{{ apt.doctorName }}</div>
                   <div class="doc-spec-lg">{{ apt.doctorSpecialization }}</div>
                   <div class="doc-chips">
-                    <span class="doc-chip">🆔 ID: {{ apt.doctorId }}</span>
-                    <span class="doc-chip">🏢 Department: {{ apt.department }}</span>
+                    <span class="doc-chip"><hms-icon name="id-card" /> ID: {{ apt.doctorId }}</span>
+                    <span class="doc-chip"><hms-icon name="building" /> Department: {{ apt.department }}</span>
                   </div>
                 </div>
               </div>
@@ -2096,7 +2097,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                             <div style="position: absolute; top: -14px; left: 22px; width: 2px; height: 14px; background: #cbd5e1;"></div>
                           }
                           <div style="width: 24px; height: 24px; border-radius: 12px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; font-weight: bold; flex-shrink: 0; z-index: 1;">
-                            {{ visit.id === apt.id ? '📍' : '✓' }}
+                            <hms-icon [name]="visit.id === apt.id ? 'map-pin' : 'check'" />
                           </div>
                           <div>
                             <div style="font-weight: 600; color: #334155; font-size: 13px;">{{ visit.department }} Consult ({{ visit.doctorName }})</div>
@@ -2157,7 +2158,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
                 Refer to Colleague
               </button>
               <button class="btn btn-outline btn-sm" (click)="openSlip(apt)">
-                🖨️ Print Token Slip
+                <hms-icon name="printer" /> Print Token Slip
               </button>
               <button class="btn btn-primary btn-sm" (click)="closeDetails()">
                 Close
@@ -2176,7 +2177,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [];
         <div class="detail-card" (click)="$event.stopPropagation()">
           <div class="detail-header">
             <h2>Refer {{ rApt.patientName }} to Colleague</h2>
-            <button class="btn-close" (click)="closeReferralModal()">✕</button>
+            <button class="btn-close" (click)="closeReferralModal()"><hms-icon name="x" /></button>
           </div>
           <div class="detail-body">
             <div class="form-grid">

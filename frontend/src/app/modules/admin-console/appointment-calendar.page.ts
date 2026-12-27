@@ -2,6 +2,7 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { IconComponent } from '../../shared/components/icon.component';
 
 export interface Doctor {
   id: string;
@@ -75,7 +76,7 @@ const DOCTORS: Doctor[] = [
 @Component({
   selector: 'hms-appointment-calendar',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
   styles: [
     `
       :host {
@@ -638,7 +639,7 @@ const DOCTORS: Doctor[] = [
     <div class="calendar-page-header">
       <div class="page-title-group">
         <h1>
-          📅 Appointments Calendar
+          <hms-icon name="calendar" /> Appointments Calendar
         </h1>
         <div class="page-subtitle">
           Dynamic calendar metrics with time-period filters and drill-down appointment details
@@ -856,7 +857,7 @@ const DOCTORS: Doctor[] = [
     <div class="selected-date-section">
       <div class="table-header-banner">
         <div class="table-title">
-          <span>📋 Appointments for {{ formatFullDate(selectedDate()) }}</span>
+          <span><hms-icon name="clipboard" /> Appointments for {{ formatFullDate(selectedDate()) }}</span>
           <span class="date-count-pill">{{ selectedDateAppointments().length }} Records</span>
         </div>
 
@@ -909,7 +910,7 @@ const DOCTORS: Doctor[] = [
                   <td>
                     <div style="font-weight: 700; color: #0f172a;">{{ apt.patientName }}</div>
                     <div style="font-size: 11px; color: #64748b;">
-                      {{ apt.patientId }} · {{ apt.gender }}, {{ apt.age }}y · 📞 {{ apt.mobileNumber }}
+                      {{ apt.patientId }} · {{ apt.gender }}, {{ apt.age }}y · <hms-icon name="phone" /> {{ apt.mobileNumber }}
                     </div>
                   </td>
                   <td>
@@ -932,7 +933,7 @@ const DOCTORS: Doctor[] = [
                   </td>
                   <td>
                     <span class="status-pill" [ngClass]="getStatusPillClass(apt.status)">
-                      ● {{ apt.status }}
+                      <hms-icon name="dot" /> {{ apt.status }}
                     </span>
                   </td>
                   <td>

@@ -1,11 +1,12 @@
 import { Component, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'hms-dictionary-mapping',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   styles: [
     `
       .page-container {
@@ -567,8 +568,8 @@ import { FormsModule } from '@angular/forms';
                         <option value="Homocysteine">Homocysteine</option>
                       </select>
                       <div class="icons">
-                        <span>✕</span>
-                        <span>▼</span>
+                        <span><hms-icon name="x" /></span>
+                        <span><hms-icon name="chevron-down" /></span>
                       </div>
                     </div>
                   </td>
@@ -622,7 +623,7 @@ import { FormsModule } from '@angular/forms';
               @for (param of parameters(); track param.id) {
                 <tr class="accordion-row" [class.open]="param.expanded" (click)="param.expanded = !param.expanded">
                   <td>
-                    <span class="accordion-icon">▶</span>
+                    <span class="accordion-icon"><hms-icon name="chevron-right" /></span>
                     {{ param.name }}
                   </td>
                 </tr>
@@ -637,7 +638,7 @@ import { FormsModule } from '@angular/forms';
                               <option value="">Select parameter to map</option>
                             </select>
                             <div class="icons">
-                              <span>▼</span>
+                              <span><hms-icon name="chevron-down" /></span>
                             </div>
                           </div>
                         </div>
@@ -703,7 +704,7 @@ import { FormsModule } from '@angular/forms';
                            (blur)="hideDropdown()" />
                     <div class="icons">
                       <span class="sep">|</span>
-                      <span>▼</span>
+                      <span><hms-icon name="chevron-down" /></span>
                     </div>
                   </div>
                   @if (showDropdown) {

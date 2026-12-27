@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'app-bill-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   styles: [
     `
       .page-container {
@@ -197,21 +198,21 @@ import { FormsModule } from '@angular/forms';
             <label>Billing Font Size</label>
             <div class="select-wrap">
               <select class="form-control"><option>9</option></select>
-              <span class="icon">▼</span>
+              <span class="icon"><hms-icon name="chevron-down" /></span>
             </div>
           </div>
           <div class="form-group">
             <label>Billing Font Family</label>
             <div class="select-wrap">
               <select class="form-control"><option>Times New Roman</option></select>
-              <span class="icon">▼</span>
+              <span class="icon"><hms-icon name="chevron-down" /></span>
             </div>
           </div>
           <div class="form-group">
             <label>Billing Paper Size</label>
             <div class="select-wrap">
               <select class="form-control"><option>A4</option></select>
-              <span class="icon">▼</span>
+              <span class="icon"><hms-icon name="chevron-down" /></span>
             </div>
           </div>
 
@@ -228,7 +229,7 @@ import { FormsModule } from '@angular/forms';
             <label>Billing Paper Mode</label>
             <div class="select-wrap">
               <select class="form-control"><option>Select Paper Mode</option></select>
-              <span class="icon">▼</span>
+              <span class="icon"><hms-icon name="chevron-down" /></span>
             </div>
           </div>
 

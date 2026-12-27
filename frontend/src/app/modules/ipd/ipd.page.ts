@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { IpdApiService } from '../../core/services/ipd-api.service';
+import { IconComponent } from '../../shared/components/icon.component';
 
 type TabId = 'admissions' | 'bedmap' | 'wards';
 type AdmissionStatus = 'ACTIVE' | 'DISCHARGED' | 'TRANSFERRED';
@@ -11,7 +12,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
 @Component({
   selector: 'hms-ipd',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, DatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, RouterModule, DatePipe],
   styles: [
     `
       .ipd-page {
@@ -460,7 +461,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
         </div>
         <div style="display: flex; gap: var(--sp-3);">
           <button class="btn btn--outline" (click)="loadAdmissions(); loadAllBeds();">
-            🔄 Refresh Data
+            <hms-icon name="refresh" /> Refresh Data
           </button>
           <a routerLink="/ipd/admit" class="btn btn--primary">
             + Admit Patient
@@ -471,7 +472,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
       <!-- KPI Summary Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-icon blue">🏥</div>
+          <div class="kpi-icon blue"><hms-icon name="hospital" /></div>
           <div>
             <div class="kpi-value">{{ totalOccupiedBeds() }}</div>
             <div class="kpi-label">Active Inpatients</div>
@@ -479,7 +480,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon emerald">🛏️</div>
+          <div class="kpi-icon emerald"><hms-icon name="bed" /></div>
           <div>
             <div class="kpi-value">{{ totalVacantBeds() }}</div>
             <div class="kpi-label">Vacant Beds Available</div>
@@ -487,7 +488,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon amber">🏢</div>
+          <div class="kpi-icon amber"><hms-icon name="building" /></div>
           <div>
             <div class="kpi-value">{{ wards().length }}</div>
             <div class="kpi-label">Hospital Wards</div>
@@ -495,7 +496,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon indigo">📊</div>
+          <div class="kpi-icon indigo"><hms-icon name="chart" /></div>
           <div>
             <div class="kpi-value">
               {{ totalBedsCount() > 0 ? ((totalOccupiedBeds() / totalBedsCount()) * 100 | number:'1.0-0') : 0 }}%
@@ -512,21 +513,21 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
           [class.tab--active]="activeTab === 'admissions'"
           (click)="setTab('admissions')"
         >
-          📋 Inpatient Admissions
+          <hms-icon name="clipboard" /> Inpatient Admissions
         </button>
         <button
           class="tab"
           [class.tab--active]="activeTab === 'bedmap'"
           (click)="setTab('bedmap')"
         >
-          🛏️ Live Bed Map &amp; Occupancy
+          <hms-icon name="bed" /> Live Bed Map &amp; Occupancy
         </button>
         <button
           class="tab"
           [class.tab--active]="activeTab === 'wards'"
           (click)="setTab('wards')"
         >
-          ⚙️ Wards &amp; Beds Setup
+          <hms-icon name="settings" /> Wards &amp; Beds Setup
         </button>
       </div>
 
@@ -555,7 +556,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
               }
             </select>
 
-            <button class="btn btn--outline btn--sm" (click)="loadAdmissions()">🔄 Refresh</button>
+            <button class="btn btn--outline btn--sm" (click)="loadAdmissions()"><hms-icon name="refresh" /> Refresh</button>
           </div>
 
           <!-- Table -->
@@ -577,7 +578,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                 @if (filteredAdmissions().length === 0) {
                   <tr>
                     <td colspan="8" style="text-align:center; padding:var(--sp-10); color:var(--text-muted);">
-                      <div style="font-size:2rem; margin-bottom:4px;">🛏️</div>
+                      <div style="font-size:2rem; margin-bottom:4px;"><hms-icon name="bed" /></div>
                       <strong>No admissions found.</strong>
                       <p style="margin:4px 0 0; font-size:0.8rem;">Click "+ Admit Patient" to admit an inpatient.</p>
                     </td>
@@ -597,7 +598,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                     <td>
                       <strong>{{ adm.patientName || adm.patientId }}</strong>
                       <div style="font-size:0.75rem; color:var(--text-muted);">
-                        {{ adm.patientUhid || adm.patientId }} • 📞 {{ adm.patientPhone || '—' }}
+                        {{ adm.patientUhid || adm.patientId }} • <hms-icon name="phone" /> {{ adm.patientPhone || '—' }}
                       </div>
                     </td>
 
@@ -632,7 +633,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                           @if (adm.billBalanceAmount > 0) {
                             <span style="color:#dc2626; font-weight:600;">Due: ₹{{ adm.billBalanceAmount | number:'1.2-2' }}</span>
                           } @else {
-                            <span style="color:#16a34a; font-weight:600;">✓ Settled</span>
+                            <span style="color:#16a34a; font-weight:600;"><hms-icon name="check" /> Settled</span>
                           }
                         </div>
                       } @else {
@@ -643,9 +644,9 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
 
                     <td>
                       @if (adm.status === 'ACTIVE') {
-                        <span class="badge badge--active">● Active Inpatient</span>
+                        <span class="badge badge--active"><hms-icon name="dot" /> Active Inpatient</span>
                       } @else {
-                        <span class="badge badge--discharged">✓ Discharged</span>
+                        <span class="badge badge--discharged"><hms-icon name="check" /> Discharged</span>
                       }
                     </td>
 
@@ -657,10 +658,10 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                           (click)="openEditBillModal(adm)"
                           title="Edit Inpatient Bill Amounts"
                         >
-                          💰 Edit Bill
+                          <hms-icon name="wallet" /> Edit Bill
                         </button>
                         <button class="btn btn--outline btn--sm" (click)="viewAdmissionDetails(adm)">
-                          👁️ View
+                          <hms-icon name="eye" /> View
                         </button>
                         @if (adm.status === 'ACTIVE') {
                           <button class="btn btn--danger btn--sm" (click)="confirmDischarge(adm)">
@@ -701,16 +702,16 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
             <!-- Stats Pills for Selected Ward -->
             <div class="bed-stats-strip">
               <span class="bed-stat-pill pill-vacant">
-                🟢 Vacant: {{ wardVacantCount() }}
+                <hms-icon name="dot" style="color:#16a34a" /> Vacant: {{ wardVacantCount() }}
               </span>
               <span class="bed-stat-pill pill-occupied">
-                🔴 Occupied: {{ wardOccupiedCount() }}
+                <hms-icon name="dot" style="color:#dc2626" /> Occupied: {{ wardOccupiedCount() }}
               </span>
               <span class="bed-stat-pill pill-cleaning">
-                🟡 Cleaning: {{ wardCleaningCount() }}
+                <hms-icon name="dot" style="color:#eab308" /> Cleaning: {{ wardCleaningCount() }}
               </span>
               <span class="bed-stat-pill pill-maintenance">
-                ⚙️ Maint: {{ wardMaintenanceCount() }}
+                <hms-icon name="settings" /> Maint: {{ wardMaintenanceCount() }}
               </span>
             </div>
           </div>
@@ -733,7 +734,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                 <div class="bed-tile" [class]="'bed-tile--' + bed.status.toLowerCase()">
                   <div>
                     <div class="bed-tile__top">
-                      <div class="bed-tile__number">🛏️ {{ bed.bedNumber }}</div>
+                      <div class="bed-tile__number"><hms-icon name="bed" /> {{ bed.bedNumber }}</div>
                       <span class="badge" [class]="'badge--' + bed.status.toLowerCase()">
                         {{ bed.status }}
                       </span>
@@ -751,15 +752,15 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                       </div>
                     } @else if (bed.status === 'CLEANING') {
                       <div style="font-size:0.75rem; color:#b45309; margin-top:6px;">
-                        🧹 Sanitization &amp; Linen Change in progress
+                        <hms-icon name="sparkles" /> Sanitization &amp; Linen Change in progress
                       </div>
                     } @else if (bed.status === 'MAINTENANCE') {
                       <div style="font-size:0.75rem; color:#475569; margin-top:6px;">
-                        🔧 Bed under maintenance
+                        <hms-icon name="wrench" /> Bed under maintenance
                       </div>
                     } @else {
                       <div style="font-size:0.75rem; color:#15803d; margin-top:6px;">
-                        ✓ Clean &amp; Ready for admission
+                        <hms-icon name="check" /> Clean &amp; Ready for admission
                       </div>
                     }
                   </div>
@@ -780,7 +781,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                         style="width:100%;"
                         (click)="setBedStatus(bed, 'VACANT')"
                       >
-                        ✓ Mark Vacant / Ready
+                        <hms-icon name="check" /> Mark Vacant / Ready
                       </button>
                     } @else if (bed.status === 'MAINTENANCE') {
                       <button
@@ -788,7 +789,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                         style="width:100%;"
                         (click)="setBedStatus(bed, 'VACANT')"
                       >
-                        ✓ Restore to Vacant
+                        <hms-icon name="check" /> Restore to Vacant
                       </button>
                     } @else if (bed.status === 'OCCUPIED') {
                       <div style="display:flex; gap:4px; width:100%;">
@@ -799,7 +800,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                             (click)="openEditBillModal({ id: bed.admissionId, patientName: bed.patientName })"
                             title="Edit Inpatient Bill Amounts"
                           >
-                            💰 Bill
+                            <hms-icon name="wallet" /> Bill
                           </button>
                         }
                         <button
@@ -858,7 +859,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
 
                 <div style="display:flex; gap:var(--sp-2); justify-content:flex-end; border-top:1px solid var(--border-default); padding-top:var(--sp-3);">
                   <button class="btn btn--outline btn--sm" (click)="goToWardBedMap(w.id)">
-                    👁️ View Beds
+                    <hms-icon name="eye" /> View Beds
                   </button>
                   <button class="btn btn--outline btn--sm" (click)="openAddBedModal(w.id)">
                     + Add Bed
@@ -890,7 +891,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                   }
                 </div>
               </div>
-              <button class="btn btn--outline btn--sm" (click)="closeEditBillModal()">✕ Close</button>
+              <button class="btn btn--outline btn--sm" (click)="closeEditBillModal()"><hms-icon name="x" /> Close</button>
             </div>
 
             <!-- Items Table -->
@@ -971,7 +972,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                             style="background:none; border:none; cursor:pointer; color:#ef4444; font-size:14px;"
                             title="Remove charge"
                           >
-                            🗑️
+                            <hms-icon name="trash" />
                           </button>
                         </td>
                       </tr>
@@ -1019,7 +1020,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                   >
                     ₹{{ editBillBalanceAmount | number:'1.2-2' }}
                     @if (editBillBalanceAmount <= 0) {
-                      <span style="font-size:12px; color:#16a34a; font-weight:normal; margin-left:6px;">✓ Fully Settled</span>
+                      <span style="font-size:12px; color:#16a34a; font-weight:normal; margin-left:6px;"><hms-icon name="check" /> Fully Settled</span>
                     }
                   </div>
                 </div>
@@ -1051,7 +1052,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                 [disabled]="editBillSaving"
                 (click)="saveEditBill()"
               >
-                {{ editBillSaving ? 'Saving Updates…' : '💾 Save IPD Bill Changes' }}
+                {{ editBillSaving ? 'Saving Updates…' : 'Save IPD Bill Changes' }}
               </button>
             </div>
           </div>
@@ -1175,7 +1176,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
               <h3 style="margin:0; font-family:var(--font-display);">
                 Inpatient File: {{ selectedAdmission()?.admissionNumber }}
               </h3>
-              <button class="btn btn--outline btn--sm" (click)="closeAdmissionDetails()">✕</button>
+              <button class="btn btn--outline btn--sm" (click)="closeAdmissionDetails()"><hms-icon name="x" /></button>
             </div>
 
             <div style="font-size:var(--text-sm); display:flex; flex-direction:column; gap:var(--sp-3);">
@@ -1200,7 +1201,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
                     style="border-color:#7c3aed; color:#7c3aed;"
                     (click)="openEditBillModal(selectedAdmission())"
                   >
-                    ✏️ Manage Bill Amounts
+                    <hms-icon name="pencil" /> Manage Bill Amounts
                   </button>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; font-size:13px;">
@@ -1229,7 +1230,7 @@ type BedStatus = 'VACANT' | 'OCCUPIED' | 'CLEANING' | 'MAINTENANCE';
               @if (selectedAdmission()?.attendantName) {
                 <div>
                   <strong>Attendant / Guardian:</strong>
-                  <div>{{ selectedAdmission()?.attendantName }} ({{ selectedAdmission()?.attendantRelation }}) • 📞 {{ selectedAdmission()?.attendantPhone }}</div>
+                  <div>{{ selectedAdmission()?.attendantName }} ({{ selectedAdmission()?.attendantRelation }}) • <hms-icon name="phone" /> {{ selectedAdmission()?.attendantPhone }}</div>
                 </div>
               }
             </div>
